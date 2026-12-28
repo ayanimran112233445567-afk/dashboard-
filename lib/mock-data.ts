@@ -457,12 +457,143 @@ export function createRound2BradfordPosts(date = getOffsetDateISO(0)): SocialPos
   ];
 }
 
+const REAL_R3_CAPTION =
+  'Night-shift airport transfers in full swing! Our executive Mercedes Vito is ready at Manchester Airport Terminal 2 for smooth, fixed-fare VIP pickups across Manchester, Cheshire & the UK. Book 24/7 at CitywideTravels.co.uk ✈️🌙';
+
+const REAL_R3_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #MercedesVito #CWTravels93 #NightTransfers #VIPAirportTransfer #UKTransfers';
+
+export function createRound3NightPosts(date = getOffsetDateISO(0)): SocialPost[] {
+  return [
+    {
+      id: 'real-r3-x',
+      date,
+      round: 3,
+      platform: 'X',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Cheshire & City Centre',
+      caption: REAL_R3_CAPTION,
+      hashtags: REAL_R3_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${date}T20:05:00.000Z`,
+      updatedAt: `${date}T20:05:00.000Z`,
+    },
+    {
+      id: 'real-r3-tiktok',
+      date,
+      round: 3,
+      platform: 'TikTok',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Cheshire & City Centre',
+      caption: REAL_R3_CAPTION,
+      hashtags: REAL_R3_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${date}T20:06:00.000Z`,
+      updatedAt: `${date}T20:06:00.000Z`,
+    },
+    {
+      id: 'real-r3-meta',
+      date,
+      round: 3,
+      platform: 'Meta',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Cheshire & City Centre',
+      caption: REAL_R3_CAPTION,
+      hashtags: REAL_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${date}T20:07:00.000Z`,
+      updatedAt: `${date}T20:07:00.000Z`,
+    },
+    {
+      id: 'real-r3-fbg-1',
+      date,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Cheshire & City Centre',
+      caption: REAL_R3_CAPTION,
+      hashtags: REAL_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${date}T20:08:00.000Z`,
+      updatedAt: `${date}T20:08:00.000Z`,
+    },
+    {
+      id: 'real-r3-fbg-2',
+      date,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Cheshire & City Centre',
+      caption: REAL_R3_CAPTION,
+      hashtags: REAL_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${date}T20:09:00.000Z`,
+      updatedAt: `${date}T20:09:00.000Z`,
+    },
+    {
+      id: 'real-r3-fbg-3',
+      date,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Cheshire & City Centre',
+      caption: REAL_R3_CAPTION,
+      hashtags: REAL_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${date}T20:10:00.000Z`,
+      updatedAt: `${date}T20:10:00.000Z`,
+    },
+    {
+      id: 'real-r3-fbg-4',
+      date,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Cheshire & City Centre',
+      caption: REAL_R3_CAPTION,
+      hashtags: REAL_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${date}T20:11:00.000Z`,
+      updatedAt: `${date}T20:11:00.000Z`,
+    },
+    {
+      id: 'real-r3-fbg-5',
+      date,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Manchester City Centre Hotels & Airport Rides',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Cheshire & City Centre',
+      caption: REAL_R3_CAPTION,
+      hashtags: REAL_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-hotels-airport-rides',
+      status: 'Posted',
+      createdAt: `${date}T20:12:00.000Z`,
+      updatedAt: `${date}T20:12:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   const today = getOffsetDateISO(0);
   const yesterday = getOffsetDateISO(-1);
   const twoDaysAgo = getOffsetDateISO(-2);
 
   return [
+    // ===== TODAY'S REAL ROUND 3 (NIGHT 20:00–23:00) — MANCHESTER AIRPORT VIP =====
+    ...createRound3NightPosts(today),
+
     // ===== TODAY'S REAL ROUND 2 (MIDDAY) — BRADFORD → MANCHESTER AIRPORT T2 =====
     ...createRound2BradfordPosts(today),
 

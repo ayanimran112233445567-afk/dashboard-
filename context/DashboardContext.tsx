@@ -38,6 +38,7 @@ import {
 import {
   createInitialPosts,
   createRound2BradfordPosts,
+  createRound3NightPosts,
   FLEET_VEHICLES,
   formatDateISO,
   INITIAL_FB_GROUPS,
@@ -54,12 +55,13 @@ import {
 } from '@/types/dashboard';
 
 const STORAGE_KEYS = {
-  POSTS: 'citywide_travels_posts_v3',
+  POSTS: 'citywide_travels_posts_v4',
   GROUPS: 'citywide_travels_fb_groups_v2',
   AI_LOGS: 'citywide_travels_ai_logs_v2',
   ROLE: 'citywide_travels_user_role_v1',
-  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v3',
+  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v4',
   R2_SYNCED: 'citywide_travels_r2_bradford_synced_v1',
+  R3_SYNCED: 'citywide_travels_r3_night_synced_v1',
   THEME: 'citywide_travels_theme_v1',
 } as const;
 
@@ -427,6 +429,43 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
                 batch.set(ref, {
                   date: p.date,
                   round: p.round ?? 2,
+                  platform: p.platform,
+                  groupName: p.groupName || '',
+                  vehicle: p.vehicle,
+                  routeOrLocation: p.routeOrLocation,
+                  caption: p.caption,
+                  hashtags: p.hashtags,
+                  postUrl: p.postUrl,
+                  imageUrl: p.imageUrl || '',
+                  status: p.status,
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                });
+              }
+              await batch.commit();
+            } catch {
+              // ignore if write rules block
+            }
+          }
+
+          // Idempotently add Round 3 (Night 20:00–23:00) if Firestore does not have Round 3 yet
+          const hasNightR3 = items.some(
+            (p) => p.date === todayIso && p.round === 3
+          );
+          const alreadySyncedR3 =
+            typeof window !== 'undefined' &&
+            localStorage.getItem(STORAGE_KEYS.R3_SYNCED) === 'true';
+
+          if (!hasNightR3 && !alreadySyncedR3 && items.length > 0) {
+            try {
+              localStorage.setItem(STORAGE_KEYS.R3_SYNCED, 'true');
+              const batch = writeBatch(firestoreDb);
+              const r3Posts = createRound3NightPosts(todayIso);
+              for (const p of r3Posts) {
+                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
+                batch.set(ref, {
+                  date: p.date,
+                  round: p.round ?? 3,
                   platform: p.platform,
                   groupName: p.groupName || '',
                   vehicle: p.vehicle,

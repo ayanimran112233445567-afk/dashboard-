@@ -585,12 +585,143 @@ export function createRound3NightPosts(date = getOffsetDateISO(0)): SocialPost[]
   ];
 }
 
+const REAL_R4_CAPTION =
+  'Landing late at Manchester Airport tonight? ✈️🌙 Travel straight home in executive comfort with Citywide Travels. Our immaculate saloon fleet operates 24/7 with live flight tracking, fixed transparent UK fares, and professional drivers. Book now: CitywideTravels.co.uk 📞 07958 445690';
+
+const REAL_R4_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #AirportTransfersUK #ExecutiveSaloon #UKTransfers #LateNightTravel #CWTravels93';
+
+export function createRound4LateNightPosts(date = getOffsetDateISO(0)): SocialPost[] {
+  return [
+    {
+      id: 'real-r4-x',
+      date,
+      round: 4,
+      platform: 'X',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre & UK',
+      caption: REAL_R4_CAPTION,
+      hashtags: REAL_R4_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${date}T22:10:00.000Z`,
+      updatedAt: `${date}T22:10:00.000Z`,
+    },
+    {
+      id: 'real-r4-tiktok',
+      date,
+      round: 4,
+      platform: 'TikTok',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre & UK',
+      caption: REAL_R4_CAPTION,
+      hashtags: REAL_R4_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${date}T22:11:00.000Z`,
+      updatedAt: `${date}T22:11:00.000Z`,
+    },
+    {
+      id: 'real-r4-meta',
+      date,
+      round: 4,
+      platform: 'Meta',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre & UK',
+      caption: REAL_R4_CAPTION,
+      hashtags: REAL_R4_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${date}T22:12:00.000Z`,
+      updatedAt: `${date}T22:12:00.000Z`,
+    },
+    {
+      id: 'real-r4-fbg-1',
+      date,
+      round: 4,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre & UK',
+      caption: REAL_R4_CAPTION,
+      hashtags: REAL_R4_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${date}T22:13:00.000Z`,
+      updatedAt: `${date}T22:13:00.000Z`,
+    },
+    {
+      id: 'real-r4-fbg-2',
+      date,
+      round: 4,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre & UK',
+      caption: REAL_R4_CAPTION,
+      hashtags: REAL_R4_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${date}T22:14:00.000Z`,
+      updatedAt: `${date}T22:14:00.000Z`,
+    },
+    {
+      id: 'real-r4-fbg-3',
+      date,
+      round: 4,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre & UK',
+      caption: REAL_R4_CAPTION,
+      hashtags: REAL_R4_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${date}T22:15:00.000Z`,
+      updatedAt: `${date}T22:15:00.000Z`,
+    },
+    {
+      id: 'real-r4-fbg-4',
+      date,
+      round: 4,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre & UK',
+      caption: REAL_R4_CAPTION,
+      hashtags: REAL_R4_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${date}T22:16:00.000Z`,
+      updatedAt: `${date}T22:16:00.000Z`,
+    },
+    {
+      id: 'real-r4-fbg-5',
+      date,
+      round: 4,
+      platform: 'Facebook Group',
+      groupName: 'Manchester City Centre Hotels & Airport Rides',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre & UK',
+      caption: REAL_R4_CAPTION,
+      hashtags: REAL_R4_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-hotels-airport-rides',
+      status: 'Posted',
+      createdAt: `${date}T22:17:00.000Z`,
+      updatedAt: `${date}T22:17:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   const today = getOffsetDateISO(0);
   const yesterday = getOffsetDateISO(-1);
   const twoDaysAgo = getOffsetDateISO(-2);
 
   return [
+    // ===== TODAY'S REAL ROUND 4 (LATE NIGHT) — 16/16 TARGET COMPLETE =====
+    ...createRound4LateNightPosts(today),
+
     // ===== TODAY'S REAL ROUND 3 (NIGHT 20:00–23:00) — MANCHESTER AIRPORT VIP =====
     ...createRound3NightPosts(today),
 

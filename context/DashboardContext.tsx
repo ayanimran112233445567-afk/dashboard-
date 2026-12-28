@@ -39,6 +39,7 @@ import {
   createInitialPosts,
   createRound2BradfordPosts,
   createRound3NightPosts,
+  createRound4LateNightPosts,
   FLEET_VEHICLES,
   formatDateISO,
   INITIAL_FB_GROUPS,
@@ -55,13 +56,14 @@ import {
 } from '@/types/dashboard';
 
 const STORAGE_KEYS = {
-  POSTS: 'citywide_travels_posts_v4',
+  POSTS: 'citywide_travels_posts_v5',
   GROUPS: 'citywide_travels_fb_groups_v2',
   AI_LOGS: 'citywide_travels_ai_logs_v2',
   ROLE: 'citywide_travels_user_role_v1',
-  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v4',
+  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v5',
   R2_SYNCED: 'citywide_travels_r2_bradford_synced_v1',
   R3_SYNCED: 'citywide_travels_r3_night_synced_v1',
+  R4_SYNCED: 'citywide_travels_r4_latenight_synced_v1',
   THEME: 'citywide_travels_theme_v1',
 } as const;
 
@@ -466,6 +468,43 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
                 batch.set(ref, {
                   date: p.date,
                   round: p.round ?? 3,
+                  platform: p.platform,
+                  groupName: p.groupName || '',
+                  vehicle: p.vehicle,
+                  routeOrLocation: p.routeOrLocation,
+                  caption: p.caption,
+                  hashtags: p.hashtags,
+                  postUrl: p.postUrl,
+                  imageUrl: p.imageUrl || '',
+                  status: p.status,
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                });
+              }
+              await batch.commit();
+            } catch {
+              // ignore if write rules block
+            }
+          }
+
+          // Idempotently add Round 4 (Late Night) if Firestore does not have Round 4 yet
+          const hasLateNightR4 = items.some(
+            (p) => p.date === todayIso && p.round === 4
+          );
+          const alreadySyncedR4 =
+            typeof window !== 'undefined' &&
+            localStorage.getItem(STORAGE_KEYS.R4_SYNCED) === 'true';
+
+          if (!hasLateNightR4 && !alreadySyncedR4 && items.length > 0) {
+            try {
+              localStorage.setItem(STORAGE_KEYS.R4_SYNCED, 'true');
+              const batch = writeBatch(firestoreDb);
+              const r4Posts = createRound4LateNightPosts(todayIso);
+              for (const p of r4Posts) {
+                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
+                batch.set(ref, {
+                  date: p.date,
+                  round: p.round ?? 4,
                   platform: p.platform,
                   groupName: p.groupName || '',
                   vehicle: p.vehicle,

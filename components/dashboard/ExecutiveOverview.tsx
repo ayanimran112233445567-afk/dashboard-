@@ -487,7 +487,7 @@ export function ExecutiveOverview() {
               Latest Live Post Preview
             </span>
             <span className="rounded-full bg-[#10B981]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#047857]">
-              Round 1 Live
+              Round {stats.featuredPost?.round || 1} Live
             </span>
           </div>
 

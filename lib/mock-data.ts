@@ -319,13 +319,154 @@ const REAL_TODAY_HASHTAGS =
 
 const REAL_TODAY_IMAGE = '/posts/dakota-corolla-night.jpg';
 
+const REAL_R2_CAPTION =
+  'Bradford ➡️ Manchester Airport – Terminal 2. Another passenger safely delivered to the airport, right on their way to their next destination. 🚗💙 Thank you for choosing Citywide Travels. We appreciate every booking and every customer! Citywide Travels – Your Airport Journey Sorted!';
+
+const REAL_R2_HASHTAGS =
+  '#CitywideTravels #Bradford #ManchesterAirport #Terminal2 #AirportTransfers #SafeJourney #PreBookedTravel';
+
+const REAL_R2_IMAGE = '/posts/bradford-terminal2-corolla.jpg';
+
+export function createRound2BradfordPosts(date = getOffsetDateISO(0)): SocialPost[] {
+  return [
+    {
+      id: 'real-r2-tiktok',
+      date,
+      round: 2,
+      platform: 'TikTok',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Bradford → Manchester Airport – Terminal 2',
+      caption: REAL_R2_CAPTION,
+      hashtags: REAL_R2_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      imageUrl: REAL_R2_IMAGE,
+      status: 'Posted',
+      createdAt: `${date}T12:40:00.000Z`,
+      updatedAt: `${date}T12:40:00.000Z`,
+    },
+    {
+      id: 'real-r2-x',
+      date,
+      round: 2,
+      platform: 'X',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Bradford → Manchester Airport – Terminal 2',
+      caption: REAL_R2_CAPTION,
+      hashtags: REAL_R2_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      imageUrl: REAL_R2_IMAGE,
+      status: 'Posted',
+      createdAt: `${date}T12:42:00.000Z`,
+      updatedAt: `${date}T12:42:00.000Z`,
+    },
+    {
+      id: 'real-r2-meta',
+      date,
+      round: 2,
+      platform: 'Meta',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Bradford → Manchester Airport – Terminal 2',
+      caption: REAL_R2_CAPTION,
+      hashtags: REAL_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      imageUrl: REAL_R2_IMAGE,
+      status: 'Posted',
+      createdAt: `${date}T12:45:00.000Z`,
+      updatedAt: `${date}T12:45:00.000Z`,
+    },
+    {
+      id: 'real-r2-fbg-1',
+      date,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Bradford → Manchester Airport – Terminal 2',
+      caption: REAL_R2_CAPTION,
+      hashtags: REAL_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      imageUrl: REAL_R2_IMAGE,
+      status: 'Posted',
+      createdAt: `${date}T12:46:00.000Z`,
+      updatedAt: `${date}T12:46:00.000Z`,
+    },
+    {
+      id: 'real-r2-fbg-2',
+      date,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Bradford → Manchester Airport – Terminal 2',
+      caption: REAL_R2_CAPTION,
+      hashtags: REAL_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      imageUrl: REAL_R2_IMAGE,
+      status: 'Posted',
+      createdAt: `${date}T12:47:00.000Z`,
+      updatedAt: `${date}T12:47:00.000Z`,
+    },
+    {
+      id: 'real-r2-fbg-3',
+      date,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Bradford → Manchester Airport – Terminal 2',
+      caption: REAL_R2_CAPTION,
+      hashtags: REAL_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      imageUrl: REAL_R2_IMAGE,
+      status: 'Posted',
+      createdAt: `${date}T12:48:00.000Z`,
+      updatedAt: `${date}T12:48:00.000Z`,
+    },
+    {
+      id: 'real-r2-fbg-4',
+      date,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Bradford → Manchester Airport – Terminal 2',
+      caption: REAL_R2_CAPTION,
+      hashtags: REAL_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      imageUrl: REAL_R2_IMAGE,
+      status: 'Posted',
+      createdAt: `${date}T12:49:00.000Z`,
+      updatedAt: `${date}T12:49:00.000Z`,
+    },
+    {
+      id: 'real-r2-fbg-5',
+      date,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Manchester International Students & Arrivals Hub',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Bradford → Manchester Airport – Terminal 2',
+      caption: REAL_R2_CAPTION,
+      hashtags: REAL_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
+      imageUrl: REAL_R2_IMAGE,
+      status: 'Posted',
+      createdAt: `${date}T12:50:00.000Z`,
+      updatedAt: `${date}T12:50:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   const today = getOffsetDateISO(0);
   const yesterday = getOffsetDateISO(-1);
   const twoDaysAgo = getOffsetDateISO(-2);
 
   return [
-    // ===== TODAY'S REAL ROUND 1 (MORNING) — FROM USER'S ACTUAL POST =====
+    // ===== TODAY'S REAL ROUND 2 (MIDDAY) — BRADFORD → MANCHESTER AIRPORT T2 =====
+    ...createRound2BradfordPosts(today),
+
+    // ===== TODAY'S REAL ROUND 1 (MORNING) — DAKOTA HOTEL → MANCHESTER AIRPORT =====
     {
       id: 'real-r1-x',
       date: today,

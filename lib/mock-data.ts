@@ -1,0 +1,556 @@
+import { FbGroup, FleetVehicle, Platform, PostingRound, SocialPost } from '@/types/dashboard';
+
+export const DAILY_ROUNDS: {
+  round: PostingRound;
+  name: string;
+  timeWindow: string;
+  shortLabel: string;
+}[] = [
+  { round: 1, name: 'Round 1 — Morning', timeWindow: '08:00 – 12:00', shortLabel: 'Morning' },
+  { round: 2, name: 'Round 2 — Midday', timeWindow: '12:00 – 16:00', shortLabel: 'Midday' },
+  { round: 3, name: 'Round 3 — Night', timeWindow: '20:00 – 23:00', shortLabel: 'Night' },
+  { round: 4, name: 'Round 4 — Late Night', timeWindow: '23:00 – 02:00', shortLabel: 'Late Night' },
+];
+
+export const FOUR_CHANNELS: {
+  platform: Platform;
+  shortName: string;
+  fullName: string;
+  subtitle: string;
+}[] = [
+  {
+    platform: 'X',
+    shortName: 'X (Twitter)',
+    fullName: 'X (@CWTravels93)',
+    subtitle: '@CWTravels93',
+  },
+  {
+    platform: 'TikTok',
+    shortName: 'TikTok',
+    fullName: 'TikTok',
+    subtitle: 'Short video / photo',
+  },
+  {
+    platform: 'Meta',
+    shortName: 'Meta (FB + IG)',
+    fullName: 'Meta (Facebook & Instagram)',
+    subtitle: 'FB Page + Instagram',
+  },
+  {
+    platform: 'Facebook Group',
+    shortName: 'FB Groups',
+    fullName: 'Facebook Groups',
+    subtitle: '3–6 Community Groups',
+  },
+];
+
+export const DAILY_SLOT_TARGET = 16; // 4 Rounds x 4 Channels = 16 slots/day
+
+export const FLEET_VEHICLES: FleetVehicle[] = [
+  {
+    id: 'toyota-corolla',
+    name: 'Toyota Corolla',
+    category: 'Saloon',
+    passengers: 4,
+    suitcases: 2,
+    handLuggage: 2,
+    tagline: 'Efficient Hybrid Airport Saloon',
+    idealFor: 'Solo business travellers, couples & Manchester City Centre runs',
+    sampleCaption:
+      "Late-night vibes with Citywide Travels! Enjoying a smooth hybrid drive towards Manchester Airport for another passenger pickup. Day or night, we're always on the move to make sure your journey is smooth, comfortable and hassle-free.",
+    sampleHashtags:
+      '#CitywideTravels #ManchesterAirport #AirportTransfersUK #ToyotaCorolla #ManchesterTaxi #CWTravels93',
+    aliases: ['corolla', 'toyota corolla', 'toyota', 'hybrid saloon'],
+  },
+  {
+    id: 'vw-passat',
+    name: 'VW Passat',
+    category: 'Saloon',
+    passengers: 4,
+    suitcases: 3,
+    handLuggage: 2,
+    tagline: 'Executive Comfort Saloon',
+    idealFor: 'Corporate airport pickups, Cheshire & inter-city executive travel',
+    sampleCaption:
+      'Executive legroom and punctual meet-and-greet service at Manchester Airport. Our VW Passat saloons keep every corporate journey effortless across the UK.',
+    sampleHashtags:
+      '#CitywideTravels #VWPassat #ExecutiveTransfers #ManchesterAirportTransfer #BusinessTravelUK #CheshireTransfers',
+    aliases: ['vw passat', 'passat', 'volkswagen passat', 'passat saloon'],
+  },
+  {
+    id: 'skoda-octavia',
+    name: 'Skoda Octavia',
+    category: 'Saloon',
+    passengers: 4,
+    suitcases: 3,
+    handLuggage: 2,
+    tagline: 'Spacious Everyday Airport Saloon',
+    idealFor: 'Holidaymakers, university transfers & nationwide long-distance bookings',
+    sampleCaption:
+      'Generous boot space meets 24/7 flight monitoring. Travel stress-free from Manchester Airport to Leeds, Liverpool, or Sheffield in our immaculate Skoda Octavia.',
+    sampleHashtags:
+      '#CitywideTravels #SkodaOctavia #ManchesterAirport #UKAirportTransfers #ReliableTransfers #NorthWestUK',
+    aliases: ['octavia', 'skoda octavia'],
+  },
+  {
+    id: 'vw-passat-estate',
+    name: 'VW Passat Estate',
+    category: 'Estate',
+    passengers: 4,
+    suitcases: 4,
+    handLuggage: 3,
+    tagline: 'Extra-Luggage Executive Estate',
+    idealFor: 'Families with extra suitcases, golf bags & international arrivals',
+    sampleCaption:
+      'Extra luggage? No problem. Our VW Passat Estate offers generous boot capacity for international families arriving at Manchester Airport Terminal 1, 2 & 3.',
+    sampleHashtags:
+      '#CitywideTravels #VWPassatEstate #EstateCar #ManchesterAirport #FamilyAirportTransfer #UKTravel',
+    aliases: ['passat estate', 'vw passat estate', 'volkswagen passat estate'],
+  },
+  {
+    id: 'skoda-superb-estate',
+    name: 'Skoda Superb Estate',
+    category: 'Estate',
+    passengers: 4,
+    suitcases: 4,
+    handLuggage: 4,
+    tagline: 'Flagship Long-Distance Estate',
+    idealFor: 'Long-haul luggage, Heathrow/Gatwick links & executive legroom',
+    sampleCaption:
+      'Unmatched rear legroom and massive luggage space for long-distance UK transfers. Reserve our flagship Skoda Superb Estate for your next Manchester Airport pickup.',
+    sampleHashtags:
+      '#CitywideTravels #SkodaSuperbEstate #SkodaSuperb #AirportTransfer #ManchesterToLondon #ChauffeurServiceUK',
+    aliases: ['superb', 'skoda superb', 'superb estate', 'skoda superb estate'],
+  },
+  {
+    id: 'ford-tourneo-custom',
+    name: 'Ford Tourneo Custom',
+    category: 'Van',
+    passengers: 8,
+    suitcases: 8,
+    handLuggage: 8,
+    tagline: '8-Seater Group & Family MPV',
+    idealFor: 'Large families, group holidays, cruise port runs & stadium transfers',
+    sampleCaption:
+      'Travelling as a group of up to 8 with full holiday luggage? Keep everyone together in our spacious Ford Tourneo Custom — fixed transparent prices from Manchester Airport.',
+    sampleHashtags:
+      '#CitywideTravels #FordTourneoCustom #8SeaterTransfer #GroupAirportTransfer #ManchesterAirport #UKMinibus',
+    aliases: ['tourneo', 'ford tourneo', 'tourneo custom', 'ford tourneo custom', '8 seater', 'minibus'],
+  },
+  {
+    id: 'mercedes-vito',
+    name: 'Mercedes Vito',
+    category: 'Van',
+    passengers: 8,
+    suitcases: 8,
+    handLuggage: 8,
+    tagline: 'Executive VIP 8-Seater Van',
+    idealFor: 'VIP airport meet & greet, corporate teams & luxury UK group transfers',
+    sampleCaption:
+      'Arrive in executive style with our Mercedes Vito 8-seater fleet. Dedicated flight tracking, professional uniformed drivers, and seamless Manchester Airport & nationwide UK transfers.',
+    sampleHashtags:
+      '#CitywideTravels #MercedesVito #VIPTransfer #ManchesterAirport #ExecutiveMPV #UKChauffeur #CWTravels93',
+    aliases: ['vito', 'mercedes vito', 'merc vito', 'mercedes', 'vip van'],
+  },
+];
+
+export const INITIAL_FB_GROUPS: FbGroup[] = [
+  {
+    id: 'grp-mcr-airport-tips',
+    name: 'Manchester Airport Travel & Transfer Community',
+    url: 'https://facebook.com/groups/manchester-airport-travel-community',
+    region: 'Manchester Airport',
+    membersLabel: '42.5K members',
+    isActive: true,
+    priority: 'Core Daily',
+    notes: 'High-engagement holidaymakers seeking Terminal 1/2/3 transfers',
+  },
+  {
+    id: 'grp-greater-mcr-biz',
+    name: 'Greater Manchester Business & Local Services',
+    url: 'https://facebook.com/groups/greater-manchester-business-services',
+    region: 'Greater Manchester',
+    membersLabel: '28.1K members',
+    isActive: true,
+    priority: 'Core Daily',
+    notes: 'Ideal for executive saloon & corporate travel promotions',
+  },
+  {
+    id: 'grp-cheshire-expats',
+    name: 'Cheshire, Altrincham & Wilmslow Recommendations',
+    url: 'https://facebook.com/groups/cheshire-local-recommendations',
+    region: 'Cheshire & South Manchester',
+    membersLabel: '35.8K members',
+    isActive: true,
+    priority: 'Core Daily',
+    notes: 'Strong conversion for Mercedes Vito & Estate airport pickups',
+  },
+  {
+    id: 'grp-uk-airport-runs',
+    name: 'UK Airport Runs & Long Distance Transfers',
+    url: 'https://facebook.com/groups/uk-airport-runs-transfers',
+    region: 'Nationwide UK',
+    membersLabel: '19.4K members',
+    isActive: true,
+    priority: 'Core Daily',
+    notes: 'Great for inter-city routes: Heathrow, Liverpool, Leeds, Birmingham',
+  },
+  {
+    id: 'grp-mcr-students-intl',
+    name: 'Manchester International Students & Arrivals Hub',
+    url: 'https://facebook.com/groups/manchester-international-arrivals',
+    region: 'Manchester City & Universities',
+    membersLabel: '24.0K members',
+    isActive: true,
+    priority: 'Core Daily',
+    notes: 'High demand for Saloon & Estate airport pickups',
+  },
+  {
+    id: 'grp-mcr-hotels-nightlife',
+    name: 'Manchester City Centre Hotels & Airport Rides',
+    url: 'https://facebook.com/groups/manchester-hotels-airport-rides',
+    region: 'Manchester City Centre',
+    membersLabel: '18.2K members',
+    isActive: true,
+    priority: 'Secondary',
+    notes: 'Great for Dakota Hotel & City Centre late-night pickups',
+  },
+];
+
+export function formatDateISO(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function getOffsetDateISO(daysOffset: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + daysOffset);
+  return formatDateISO(d);
+}
+
+/**
+ * Computes how many of the 16 daily slots (4 Rounds x 4 Channels) are completed for a date.
+ * - For each channel (X, TikTok, Meta, FB Groups): counts up to 4 completed rounds per day.
+ * - For FB Groups: multiple groups posted in the same round count as 1 round slot (while still
+ *   preserving the exact individual FB Group posts count for reporting).
+ */
+export function computeDailyRoundProgress(dayPosts: SocialPost[]) {
+  const posted = dayPosts.filter((p) => p.status === 'Posted');
+
+  // Build 4x4 completion grid
+  const matrix: Record<PostingRound, Record<Platform, SocialPost[]>> = {
+    1: { X: [], TikTok: [], Meta: [], 'Facebook Group': [] },
+    2: { X: [], TikTok: [], Meta: [], 'Facebook Group': [] },
+    3: { X: [], TikTok: [], Meta: [], 'Facebook Group': [] },
+    4: { X: [], TikTok: [], Meta: [], 'Facebook Group': [] },
+  };
+
+  // Track un-rounded posts and assign them sequentially to rounds 1..4 per channel
+  const fallbackRoundCounter: Record<Platform, number> = {
+    X: 1,
+    TikTok: 1,
+    Meta: 1,
+    'Facebook Group': 1,
+  };
+
+  for (const post of posted) {
+    let r = post.round;
+    if (!r) {
+      r = Math.min(4, fallbackRoundCounter[post.platform]) as PostingRound;
+      if (post.platform !== 'Facebook Group') {
+        fallbackRoundCounter[post.platform] = Math.min(4, r + 1);
+      }
+    }
+    matrix[r][post.platform].push(post);
+  }
+
+  let completedSlots = 0;
+  let completedRounds = 0;
+  const channelCounts: Record<Platform, number> = {
+    X: 0,
+    TikTok: 0,
+    Meta: 0,
+    'Facebook Group': 0,
+  };
+
+  for (const r of [1, 2, 3, 4] as PostingRound[]) {
+    let roundDoneCount = 0;
+    for (const ch of ['X', 'TikTok', 'Meta', 'Facebook Group'] as Platform[]) {
+      if (matrix[r][ch].length > 0) {
+        completedSlots += 1;
+        channelCounts[ch] += 1;
+        roundDoneCount += 1;
+      }
+    }
+    if (roundDoneCount === 4) completedRounds += 1;
+  }
+
+  const totalIndividualPosts = posted.length;
+  const totalFbGroupsPosted = posted.filter((p) => p.platform === 'Facebook Group').length;
+  const nextRound = ([1, 2, 3, 4] as PostingRound[]).find(
+    (r) =>
+      matrix[r].X.length === 0 ||
+      matrix[r].TikTok.length === 0 ||
+      matrix[r].Meta.length === 0 ||
+      matrix[r]['Facebook Group'].length === 0
+  ) || 4;
+
+  return {
+    matrix,
+    completedSlots,
+    targetSlots: DAILY_SLOT_TARGET,
+    remainingSlots: Math.max(0, DAILY_SLOT_TARGET - completedSlots),
+    completionPct: Math.min(100, Math.round((completedSlots / DAILY_SLOT_TARGET) * 100)),
+    completedRounds,
+    nextRound,
+    channelCounts,
+    totalIndividualPosts,
+    totalFbGroupsPosted,
+  };
+}
+
+const REAL_TODAY_CAPTION =
+  "Late-night vibes with Citywide Travels! Enjoying some relaxing Arabic music while heading towards Manchester Airport for another late-night passenger pickup. ✈️🌙 Day or night, we're always on the move to make sure your journey is smooth, comfortable and hassle-free.";
+
+const REAL_TODAY_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #CWTravels93 #DakotaHotelManchester #AirportTransfersUK #ToyotaCorolla';
+
+const REAL_TODAY_IMAGE = '/posts/dakota-corolla-night.jpg';
+
+export function createInitialPosts(): SocialPost[] {
+  const today = getOffsetDateISO(0);
+  const yesterday = getOffsetDateISO(-1);
+  const twoDaysAgo = getOffsetDateISO(-2);
+
+  return [
+    // ===== TODAY'S REAL ROUND 1 (MORNING) — FROM USER'S ACTUAL POST =====
+    {
+      id: 'real-r1-x',
+      date: today,
+      round: 1,
+      platform: 'X',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Dakota Hotel Manchester → Manchester Airport',
+      caption: REAL_TODAY_CAPTION,
+      hashtags: REAL_TODAY_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      imageUrl: REAL_TODAY_IMAGE,
+      status: 'Posted',
+      createdAt: `${today}T09:15:00.000Z`,
+      updatedAt: `${today}T09:15:00.000Z`,
+    },
+    {
+      id: 'real-r1-tiktok',
+      date: today,
+      round: 1,
+      platform: 'TikTok',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Dakota Hotel Manchester → Manchester Airport',
+      caption: REAL_TODAY_CAPTION,
+      hashtags: REAL_TODAY_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      imageUrl: REAL_TODAY_IMAGE,
+      status: 'Posted',
+      createdAt: `${today}T09:20:00.000Z`,
+      updatedAt: `${today}T09:20:00.000Z`,
+    },
+    {
+      id: 'real-r1-meta',
+      date: today,
+      round: 1,
+      platform: 'Meta',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Dakota Hotel Manchester → Manchester Airport',
+      caption: REAL_TODAY_CAPTION,
+      hashtags: REAL_TODAY_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      imageUrl: REAL_TODAY_IMAGE,
+      status: 'Posted',
+      createdAt: `${today}T09:25:00.000Z`,
+      updatedAt: `${today}T09:25:00.000Z`,
+    },
+    {
+      id: 'real-r1-fbg-1',
+      date: today,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Dakota Hotel Manchester → Manchester Airport',
+      caption: REAL_TODAY_CAPTION,
+      hashtags: REAL_TODAY_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      imageUrl: REAL_TODAY_IMAGE,
+      status: 'Posted',
+      createdAt: `${today}T09:30:00.000Z`,
+      updatedAt: `${today}T09:30:00.000Z`,
+    },
+    {
+      id: 'real-r1-fbg-2',
+      date: today,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Dakota Hotel Manchester → Manchester Airport',
+      caption: REAL_TODAY_CAPTION,
+      hashtags: REAL_TODAY_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      imageUrl: REAL_TODAY_IMAGE,
+      status: 'Posted',
+      createdAt: `${today}T09:32:00.000Z`,
+      updatedAt: `${today}T09:32:00.000Z`,
+    },
+    {
+      id: 'real-r1-fbg-3',
+      date: today,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Dakota Hotel Manchester → Manchester Airport',
+      caption: REAL_TODAY_CAPTION,
+      hashtags: REAL_TODAY_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      imageUrl: REAL_TODAY_IMAGE,
+      status: 'Posted',
+      createdAt: `${today}T09:34:00.000Z`,
+      updatedAt: `${today}T09:34:00.000Z`,
+    },
+    {
+      id: 'real-r1-fbg-4',
+      date: today,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Dakota Hotel Manchester → Manchester Airport',
+      caption: REAL_TODAY_CAPTION,
+      hashtags: REAL_TODAY_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      imageUrl: REAL_TODAY_IMAGE,
+      status: 'Posted',
+      createdAt: `${today}T09:36:00.000Z`,
+      updatedAt: `${today}T09:36:00.000Z`,
+    },
+    {
+      id: 'real-r1-fbg-5',
+      date: today,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester International Students & Arrivals Hub',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Dakota Hotel Manchester → Manchester Airport',
+      caption: REAL_TODAY_CAPTION,
+      hashtags: REAL_TODAY_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
+      imageUrl: REAL_TODAY_IMAGE,
+      status: 'Posted',
+      createdAt: `${today}T09:38:00.000Z`,
+      updatedAt: `${today}T09:38:00.000Z`,
+    },
+
+    // ===== YESTERDAY'S COMPLETED ROUNDS (FOR CHART CONTEXT) =====
+    {
+      id: 'hist-y-r1-x',
+      date: yesterday,
+      round: 1,
+      platform: 'X',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport T2 → Cheshire',
+      caption: 'Early morning VIP meet-and-greet at Manchester Airport Terminal 2 in our Mercedes Vito.',
+      hashtags: '#CitywideTravels #MercedesVito #ManchesterAirport #CWTravels93',
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${yesterday}T09:00:00.000Z`,
+      updatedAt: `${yesterday}T09:00:00.000Z`,
+    },
+    {
+      id: 'hist-y-r1-tt',
+      date: yesterday,
+      round: 1,
+      platform: 'TikTok',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport T2 → Cheshire',
+      caption: 'Step inside our spotless Mercedes Vito 8-seater before a VIP airport pickup.',
+      hashtags: '#CitywideTravels #MercedesVito #ManchesterAirport',
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${yesterday}T09:10:00.000Z`,
+      updatedAt: `${yesterday}T09:10:00.000Z`,
+    },
+    {
+      id: 'hist-y-r1-meta',
+      date: yesterday,
+      round: 1,
+      platform: 'Meta',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → London Heathrow',
+      caption: 'Long-distance executive transfers with extra luggage space in our Skoda Superb Estate.',
+      hashtags: '#CitywideTravels #SkodaSuperbEstate #ManchesterAirport',
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${yesterday}T13:15:00.000Z`,
+      updatedAt: `${yesterday}T13:15:00.000Z`,
+    },
+    {
+      id: 'hist-y-r1-fbg',
+      date: yesterday,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport → Liverpool Cruise Terminal',
+      caption: 'Family 8-seater transfers with full suitcase capacity — fixed prices 24/7.',
+      hashtags: '#CitywideTravels #FordTourneoCustom #ManchesterAirport',
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${yesterday}T13:30:00.000Z`,
+      updatedAt: `${yesterday}T13:30:00.000Z`,
+    },
+    {
+      id: 'hist-y-r2-x',
+      date: yesterday,
+      round: 2,
+      platform: 'X',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: 'Punctual corporate transfers in our VW Passat executive saloon.',
+      hashtags: '#CitywideTravels #VWPassat #CWTravels93',
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${yesterday}T15:00:00.000Z`,
+      updatedAt: `${yesterday}T15:00:00.000Z`,
+    },
+    {
+      id: 'hist-y-r2-meta',
+      date: yesterday,
+      round: 2,
+      platform: 'Meta',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Leeds → Manchester Airport',
+      caption: 'Direct Leeds to Manchester Airport transfers — zero parking stress.',
+      hashtags: '#CitywideTravels #SkodaOctavia #ManchesterAirport',
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${yesterday}T15:10:00.000Z`,
+      updatedAt: `${yesterday}T15:10:00.000Z`,
+    },
+    {
+      id: 'hist-2d-x',
+      date: twoDaysAgo,
+      round: 1,
+      platform: 'X',
+      vehicle: 'VW Passat Estate',
+      routeOrLocation: 'Wilmslow → Manchester Airport',
+      caption: 'Extra suitcase space for family departures from Wilmslow & Cheshire.',
+      hashtags: '#CitywideTravels #VWPassatEstate #CWTravels93',
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${twoDaysAgo}T10:00:00.000Z`,
+      updatedAt: `${twoDaysAgo}T10:00:00.000Z`,
+    },
+  ];
+}

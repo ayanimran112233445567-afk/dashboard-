@@ -971,6 +971,135 @@ export function createDec29Round2Posts(): SocialPost[] {
   ];
 }
 
+const DEC29_R3_CAPTION =
+  'Night-shift airport transfers live across Manchester & the UK! Our spacious Skoda Superb Estate is on the road tonight for smooth, fixed-fare Manchester Airport pickups & long-distance runs with extra luggage room. Book 24/7: CitywideTravels.co.uk 📞 07958 445690 ✈️🌙';
+
+const DEC29_R3_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #SkodaSuperbEstate #CWTravels93 #NightTransfers #AirportTransfersUK #UKTransfers';
+
+export function createDec29Round3Posts(): SocialPost[] {
+  const dec29 = '2026-12-29';
+  return [
+    {
+      id: 'real-2026-12-29-r3-x',
+      date: dec29,
+      round: 3,
+      platform: 'X',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Leeds & UK',
+      caption: DEC29_R3_CAPTION,
+      hashtags: DEC29_R3_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${dec29}T21:25:00.000Z`,
+      updatedAt: `${dec29}T21:25:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r3-tiktok',
+      date: dec29,
+      round: 3,
+      platform: 'TikTok',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Leeds & UK',
+      caption: DEC29_R3_CAPTION,
+      hashtags: DEC29_R3_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec29}T21:26:00.000Z`,
+      updatedAt: `${dec29}T21:26:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r3-meta',
+      date: dec29,
+      round: 3,
+      platform: 'Meta',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Leeds & UK',
+      caption: DEC29_R3_CAPTION,
+      hashtags: DEC29_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec29}T21:27:00.000Z`,
+      updatedAt: `${dec29}T21:27:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r3-fbg-1',
+      date: dec29,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Leeds & UK',
+      caption: DEC29_R3_CAPTION,
+      hashtags: DEC29_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${dec29}T21:28:00.000Z`,
+      updatedAt: `${dec29}T21:28:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r3-fbg-2',
+      date: dec29,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Leeds & UK',
+      caption: DEC29_R3_CAPTION,
+      hashtags: DEC29_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${dec29}T21:29:00.000Z`,
+      updatedAt: `${dec29}T21:29:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r3-fbg-3',
+      date: dec29,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Leeds & UK',
+      caption: DEC29_R3_CAPTION,
+      hashtags: DEC29_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${dec29}T21:30:00.000Z`,
+      updatedAt: `${dec29}T21:30:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r3-fbg-4',
+      date: dec29,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Leeds & UK',
+      caption: DEC29_R3_CAPTION,
+      hashtags: DEC29_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${dec29}T21:31:00.000Z`,
+      updatedAt: `${dec29}T21:31:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r3-fbg-5',
+      date: dec29,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Manchester City Centre Hotels & Airport Rides',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Leeds & UK',
+      caption: DEC29_R3_CAPTION,
+      hashtags: DEC29_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-hotels-airport-rides',
+      status: 'Posted',
+      createdAt: `${dec29}T21:32:00.000Z`,
+      updatedAt: `${dec29}T21:32:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   // Pin completed past operational days to their real calendar dates so every new day
   // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
@@ -979,6 +1108,9 @@ export function createInitialPosts(): SocialPost[] {
   const dec26 = '2026-12-26';
 
   return [
+    // ===== 2026-12-29 ROUND 3 (NIGHT) — X, TIKTOK, META & 5 FB GROUPS (12/16) =====
+    ...createDec29Round3Posts(),
+
     // ===== 2026-12-29 ROUND 2 (MIDDAY) — X, TIKTOK, META & 5 FB GROUPS (8/16) =====
     ...createDec29Round2Posts(),
 

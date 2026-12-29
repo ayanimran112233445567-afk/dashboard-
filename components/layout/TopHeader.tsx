@@ -29,6 +29,7 @@ export function TopHeader({ onOpenMobileMenu }: TopHeaderProps) {
   const {
     globalSearch,
     setGlobalSearch,
+    todayDate,
     selectedDate,
     setSelectedDate,
     syncState,
@@ -118,7 +119,7 @@ export function TopHeader({ onOpenMobileMenu }: TopHeaderProps) {
           )}
         </div>
 
-        {/* Operational Date Picker */}
+        {/* Operational Date Picker + Quick Today Reset */}
         <div className="hidden md:flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
           <Calendar className="h-3.5 w-3.5 text-slate-500" />
           <input
@@ -128,6 +129,16 @@ export function TopHeader({ onOpenMobileMenu }: TopHeaderProps) {
             onChange={(e) => setSelectedDate(e.target.value)}
             className="bg-transparent text-xs font-semibold text-[#0F172A] focus:outline-none cursor-pointer"
           />
+          {selectedDate !== todayDate && (
+            <button
+              type="button"
+              onClick={() => setSelectedDate(todayDate)}
+              className="ml-1 rounded bg-[#1D4ED8] px-1.5 py-0.5 text-[10px] font-bold text-white hover:bg-[#1E40AF] cursor-pointer"
+              title="Jump back to today"
+            >
+              Today
+            </button>
+          )}
         </div>
 
         {/* Dark / Light Mode Toggle */}

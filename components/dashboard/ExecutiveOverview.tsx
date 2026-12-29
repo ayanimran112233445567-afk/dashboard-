@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -9,7 +9,8 @@ import {
   CarFront,
   Check,
   CheckCircle2,
-  Copy,
+  Clock,
+  History,
   Layers,
   MessageSquare,
   Plus,
@@ -51,13 +52,24 @@ const PLATFORM_COLORS: Record<string, string> = {
 export function ExecutiveOverview() {
   const {
     posts,
+    todayDate,
+    timeUntilMidnight,
     selectedDate,
+    setSelectedDate,
     openCreateDrawer,
     openEditDrawer,
     logFullRound,
     addToast,
     isReadOnly,
   } = useDashboard();
+
+  const yesterdayDate = useMemo(() => {
+    const [y, m, d] = todayDate.split('-').map(Number);
+    const dt = new Date(y, (m || 1) - 1, (d || 1) - 1);
+    return formatDateISO(dt);
+  }, [todayDate]);
+
+  const isViewingToday = selectedDate === todayDate;
 
   const dayPosts = useMemo(
     () => posts.filter((p) => p.date === selectedDate),
@@ -68,6 +80,10 @@ export function ExecutiveOverview() {
 
   // Quick 1-Click Round Logger state
   const [selectedRound, setSelectedRound] = useState<PostingRound>(progress.nextRound);
+
+  useEffect(() => {
+    setSelectedRound(progress.nextRound);
+  }, [selectedDate, progress.nextRound]);
   const [quickVehicle, setQuickVehicle] = useState<string>('Mercedes Vito');
   const [quickRoute, setQuickRoute] = useState<string>('Manchester Airport');
   const [quickUrl, setQuickUrl] = useState<string>('');
@@ -120,6 +136,10 @@ export function ExecutiveOverview() {
     const monthFbGroups = monthPosted.filter((p) => p.platform === 'Facebook Group').length;
     const activeDaysCount = new Set(monthPosted.map((p) => p.date)).size;
 
+    // Yesterday's preserved work summary
+    const yesterdayPosts = allPosted.filter((p) => p.date === yesterdayDate);
+    const yesterdayProg = computeDailyRoundProgress(yesterdayPosts);
+
     return {
       coveredCount: coveredVehicles.size,
       totalFleetCount: FLEET_VEHICLES.length,
@@ -128,10 +148,13 @@ export function ExecutiveOverview() {
       monthTotalPosts: monthPosted.length,
       monthFbGroups,
       activeDaysCount,
+      yesterdayTotalPosts: yesterdayPosts.length,
+      yesterdayFbGroups: yesterdayProg.totalFbGroupsPosted,
+      yesterdaySlots: yesterdayProg.completedSlots,
       velocityData,
       featuredPost,
     };
-  }, [posts, dayPosts, selectedDate]);
+  }, [posts, dayPosts, selectedDate, yesterdayDate]);
 
   const handleCopyBossWhatsApp = async () => {
     const text = generateWhatsAppReport(posts, selectedDate);
@@ -196,18 +219,50 @@ export function ExecutiveOverview() {
                 <Target className="h-3.5 w-3.5" />
                 Daily Target: 4 Rounds × 4 Platforms = 16 Slots
               </span>
-              <span className="text-xs font-medium text-slate-500">
-                {formatReadableDate(selectedDate)}
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-semibold text-slate-600">
+                <Clock className="h-3 w-3 text-[#1D4ED8]" />
+                Auto-resets at 12:00 AM{timeUntilMidnight ? ` (${timeUntilMidnight})` : ''}
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
-              {progress.completedSlots} of 16 Daily Slots Completed
-            </h1>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+                {progress.completedSlots} of 16 Daily Slots Completed
+              </h1>
+              <div className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F4F6F9] p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setSelectedDate(todayDate)}
+                  className={`rounded-md px-2.5 py-1 font-bold transition-colors cursor-pointer ${
+                    isViewingToday
+                      ? 'bg-[#1D4ED8] text-white shadow-2xs'
+                      : 'text-slate-600 hover:text-[#0F172A]'
+                  }`}
+                >
+                  Today ({todayDate.slice(5)})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedDate(yesterdayDate)}
+                  className={`rounded-md px-2.5 py-1 font-bold transition-colors cursor-pointer ${
+                    selectedDate === yesterdayDate
+                      ? 'bg-[#0F172A] text-white shadow-2xs'
+                      : 'text-slate-600 hover:text-[#0F172A]'
+                  }`}
+                >
+                  Yesterday ({stats.yesterdaySlots}/16)
+                </button>
+              </div>
+            </div>
+
             <p className="text-sm text-slate-600">
-              {progress.completedSlots >= 16
-                ? 'Amazing work! All 4 rounds across X, TikTok, Meta & Facebook Groups are complete today.'
-                : `Round ${progress.completedRounds} done • ${progress.remainingSlots} slots remaining today (Next up: Round ${progress.nextRound} — ${
+              {isViewingToday ? 'Today • ' : 'Viewing History • '}
+              <strong className="text-[#0F172A]">{formatReadableDate(selectedDate)}</strong> —{' '}
+              {progress.completedSlots === 0
+                ? 'Fresh day started at 0 / 16! Ready to log Round 1 (Morning). All previous days are safely preserved in History.'
+                : progress.completedSlots >= 16
+                ? 'All 4 rounds across X, TikTok, Meta & Facebook Groups are complete!'
+                : `${progress.completedRounds} of 4 rounds done • ${progress.remainingSlots} slots left (Next up: Round ${progress.nextRound} — ${
                     DAILY_ROUNDS[progress.nextRound - 1].shortLabel
                   }).`}
             </p>
@@ -237,11 +292,43 @@ export function ExecutiveOverview() {
           </div>
         </div>
 
+        {/* Live Per-Platform Daily Counters (Resets to 0 after 12:00 AM) */}
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {FOUR_CHANNELS.map((ch) => {
+            const count = progress.channelCounts[ch.platform];
+            const isFull = count >= 4;
+            return (
+              <div
+                key={ch.platform}
+                className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs ${
+                  isFull
+                    ? 'border-[#10B981]/35 bg-[#10B981]/8'
+                    : 'border-[#E2E8F0] bg-[#F8FAFC]'
+                }`}
+              >
+                <span className="font-bold text-[#0F172A]">{ch.shortName}</span>
+                <span
+                  className={`font-bold ${
+                    isFull
+                      ? 'text-[#047857]'
+                      : count === 0
+                      ? 'text-slate-500'
+                      : 'text-[#1D4ED8]'
+                  }`}
+                >
+                  {count} / 4
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
         {/* Clean Wide Progress Bar */}
-        <div className="mt-5">
+        <div className="mt-4">
           <div className="flex items-center justify-between text-xs font-bold mb-2">
             <span className="text-slate-600">
-              Today&apos;s Completion ({progress.totalIndividualPosts} individual posts live, including{' '}
+              {isViewingToday ? "Today's" : `${selectedDate}`} Completion (
+              {progress.totalIndividualPosts} individual posts live, including{' '}
               {progress.totalFbGroupsPosted} Facebook Groups)
             </span>
             <span className={progress.completionPct >= 100 ? 'text-[#047857]' : 'text-[#1D4ED8]'}>
@@ -319,7 +406,7 @@ export function ExecutiveOverview() {
         </Link>
       </div>
 
-      {/* 2b. OVERALL & MONTHLY MEETING SUMMARY BAR */}
+      {/* 2b. PREVIOUS WORK & OVERALL MONTHLY SUMMARY BAR (HISTORY ALWAYS PRESERVED) */}
       <div className="rounded-2xl border border-[#1D4ED8]/25 bg-white p-5 shadow-2xs flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3.5">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1D4ED8]/10 text-[#1D4ED8]">
@@ -328,27 +415,40 @@ export function ExecutiveOverview() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-bold text-[#0F172A]">
-                Overall Monthly Summary (Boss Meeting Ready)
+                All Previous Work &amp; Monthly Total (Saved Permanently)
               </h2>
               <span className="rounded-full bg-[#10B981]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#047857]">
-                {stats.activeDaysCount} Active Days
+                {stats.activeDaysCount} Active Days This Month
               </span>
             </div>
             <p className="mt-1 text-xs text-slate-600">
-              This month:{' '}
-              <strong className="text-[#0F172A]">{stats.monthTotalPosts} Total Posts Live</strong> •{' '}
-              <strong className="text-[#0F172A]">{stats.monthFbGroups} Facebook Group Shares</strong> •{' '}
-              <strong className="text-[#0F172A]">{stats.totalAllPosted} All-Time Published</strong>
+              Yesterday ({yesterdayDate}):{' '}
+              <strong className="text-[#047857]">
+                {stats.yesterdaySlots}/16 Slots ({stats.yesterdayTotalPosts} Posts,{' '}
+                {stats.yesterdayFbGroups} FB Groups)
+              </strong>{' '}
+              • This Month Total:{' '}
+              <strong className="text-[#0F172A]">{stats.monthTotalPosts} Posts Live</strong> •{' '}
+              <strong className="text-[#0F172A]">{stats.monthFbGroups} FB Groups Shared</strong>
             </p>
           </div>
         </div>
 
-        <Link
-          href="/overall"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1E293B] transition-colors shrink-0"
-        >
-          Open Overall &amp; Monthly Report <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <Link
+            href="/history"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-bold text-[#0F172A] hover:bg-slate-100 transition-colors"
+          >
+            <History className="h-3.5 w-3.5 text-[#1D4ED8]" />
+            All History ({stats.totalAllPosted})
+          </Link>
+          <Link
+            href="/overall"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1E293B] transition-colors"
+          >
+            Overall &amp; Monthly Report <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
 
       {/* 3. VISUAL 4x4 DAILY POSTING BOARD (UNDERSTAND IN 3 SECONDS!) */}

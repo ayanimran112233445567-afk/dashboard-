@@ -327,7 +327,7 @@ const REAL_R2_HASHTAGS =
 
 const REAL_R2_IMAGE = '/posts/bradford-terminal2-corolla.jpg';
 
-export function createRound2BradfordPosts(date = getOffsetDateISO(0)): SocialPost[] {
+export function createRound2BradfordPosts(date = '2026-12-28'): SocialPost[] {
   return [
     {
       id: 'real-r2-tiktok',
@@ -463,7 +463,7 @@ const REAL_R3_CAPTION =
 const REAL_R3_HASHTAGS =
   '#CitywideTravels #ManchesterAirport #MercedesVito #CWTravels93 #NightTransfers #VIPAirportTransfer #UKTransfers';
 
-export function createRound3NightPosts(date = getOffsetDateISO(0)): SocialPost[] {
+export function createRound3NightPosts(date = '2026-12-28'): SocialPost[] {
   return [
     {
       id: 'real-r3-x',
@@ -591,7 +591,7 @@ const REAL_R4_CAPTION =
 const REAL_R4_HASHTAGS =
   '#CitywideTravels #ManchesterAirport #AirportTransfersUK #ExecutiveSaloon #UKTransfers #LateNightTravel #CWTravels93';
 
-export function createRound4LateNightPosts(date = getOffsetDateISO(0)): SocialPost[] {
+export function createRound4LateNightPosts(date = '2026-12-28'): SocialPost[] {
   return [
     {
       id: 'real-r4-x',
@@ -713,25 +713,159 @@ export function createRound4LateNightPosts(date = getOffsetDateISO(0)): SocialPo
   ];
 }
 
+const DEC29_R1_CAPTION =
+  'Fresh morning airport runs across Manchester & the UK! Travel stress-free with Citywide Travels — 24/7 flight monitoring, punctual uniformed drivers, and fixed transparent fares to Manchester Airport. Book now: CitywideTravels.co.uk 📞 07958 445690 ✈️';
+
+const DEC29_R1_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #CWTravels93 #AirportTransfersUK #MorningTransfers #UKTransfers';
+
+export function createDec29Round1Posts(): SocialPost[] {
+  const dec29 = '2026-12-29';
+  return [
+    {
+      id: 'real-2026-12-29-r1-x',
+      date: dec29,
+      round: 1,
+      platform: 'X',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC29_R1_CAPTION,
+      hashtags: DEC29_R1_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${dec29}T11:10:00.000Z`,
+      updatedAt: `${dec29}T11:10:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r1-meta',
+      date: dec29,
+      round: 1,
+      platform: 'Meta',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC29_R1_CAPTION,
+      hashtags: DEC29_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec29}T11:12:00.000Z`,
+      updatedAt: `${dec29}T11:12:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r1-tiktok',
+      date: dec29,
+      round: 1,
+      platform: 'TikTok',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC29_R1_CAPTION,
+      hashtags: DEC29_R1_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec29}T11:14:00.000Z`,
+      updatedAt: `${dec29}T11:14:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r1-fbg-1',
+      date: dec29,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC29_R1_CAPTION,
+      hashtags: DEC29_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${dec29}T11:15:00.000Z`,
+      updatedAt: `${dec29}T11:15:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r1-fbg-2',
+      date: dec29,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC29_R1_CAPTION,
+      hashtags: DEC29_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${dec29}T11:16:00.000Z`,
+      updatedAt: `${dec29}T11:16:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r1-fbg-3',
+      date: dec29,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC29_R1_CAPTION,
+      hashtags: DEC29_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${dec29}T11:17:00.000Z`,
+      updatedAt: `${dec29}T11:17:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r1-fbg-4',
+      date: dec29,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC29_R1_CAPTION,
+      hashtags: DEC29_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${dec29}T11:18:00.000Z`,
+      updatedAt: `${dec29}T11:18:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r1-fbg-5',
+      date: dec29,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester International Students & Arrivals Hub',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC29_R1_CAPTION,
+      hashtags: DEC29_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
+      status: 'Posted',
+      createdAt: `${dec29}T11:19:00.000Z`,
+      updatedAt: `${dec29}T11:19:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
-  const today = getOffsetDateISO(0);
-  const yesterday = getOffsetDateISO(-1);
-  const twoDaysAgo = getOffsetDateISO(-2);
+  // Pin completed past operational days to their real calendar dates so every new day
+  // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
+  const dec28 = '2026-12-28';
+  const dec27 = '2026-12-27';
+  const dec26 = '2026-12-26';
 
   return [
-    // ===== TODAY'S REAL ROUND 4 (LATE NIGHT) — 16/16 TARGET COMPLETE =====
-    ...createRound4LateNightPosts(today),
+    // ===== 2026-12-29 ROUND 1 (MORNING) — X, META, TIKTOK & 5 FB GROUPS =====
+    ...createDec29Round1Posts(),
 
-    // ===== TODAY'S REAL ROUND 3 (NIGHT 20:00–23:00) — MANCHESTER AIRPORT VIP =====
-    ...createRound3NightPosts(today),
+    // ===== 2026-12-28 ROUND 4 (LATE NIGHT) — 16/16 TARGET COMPLETE =====
+    ...createRound4LateNightPosts(dec28),
 
-    // ===== TODAY'S REAL ROUND 2 (MIDDAY) — BRADFORD → MANCHESTER AIRPORT T2 =====
-    ...createRound2BradfordPosts(today),
+    // ===== 2026-12-28 ROUND 3 (NIGHT 20:00–23:00) — MANCHESTER AIRPORT VIP =====
+    ...createRound3NightPosts(dec28),
 
-    // ===== TODAY'S REAL ROUND 1 (MORNING) — DAKOTA HOTEL → MANCHESTER AIRPORT =====
+    // ===== 2026-12-28 ROUND 2 (MIDDAY) — BRADFORD → MANCHESTER AIRPORT T2 =====
+    ...createRound2BradfordPosts(dec28),
+
+    // ===== 2026-12-28 ROUND 1 (MORNING) — DAKOTA HOTEL → MANCHESTER AIRPORT =====
     {
       id: 'real-r1-x',
-      date: today,
+      date: dec28,
       round: 1,
       platform: 'X',
       vehicle: 'Toyota Corolla',
@@ -741,12 +875,12 @@ export function createInitialPosts(): SocialPost[] {
       postUrl: 'https://x.com/CWTravels93',
       imageUrl: REAL_TODAY_IMAGE,
       status: 'Posted',
-      createdAt: `${today}T09:15:00.000Z`,
-      updatedAt: `${today}T09:15:00.000Z`,
+      createdAt: `${dec28}T09:15:00.000Z`,
+      updatedAt: `${dec28}T09:15:00.000Z`,
     },
     {
       id: 'real-r1-tiktok',
-      date: today,
+      date: dec28,
       round: 1,
       platform: 'TikTok',
       vehicle: 'Toyota Corolla',
@@ -756,12 +890,12 @@ export function createInitialPosts(): SocialPost[] {
       postUrl: 'https://www.tiktok.com/@citywidetravels',
       imageUrl: REAL_TODAY_IMAGE,
       status: 'Posted',
-      createdAt: `${today}T09:20:00.000Z`,
-      updatedAt: `${today}T09:20:00.000Z`,
+      createdAt: `${dec28}T09:20:00.000Z`,
+      updatedAt: `${dec28}T09:20:00.000Z`,
     },
     {
       id: 'real-r1-meta',
-      date: today,
+      date: dec28,
       round: 1,
       platform: 'Meta',
       vehicle: 'Toyota Corolla',
@@ -771,12 +905,12 @@ export function createInitialPosts(): SocialPost[] {
       postUrl: 'https://facebook.com/citywidetravels',
       imageUrl: REAL_TODAY_IMAGE,
       status: 'Posted',
-      createdAt: `${today}T09:25:00.000Z`,
-      updatedAt: `${today}T09:25:00.000Z`,
+      createdAt: `${dec28}T09:25:00.000Z`,
+      updatedAt: `${dec28}T09:25:00.000Z`,
     },
     {
       id: 'real-r1-fbg-1',
-      date: today,
+      date: dec28,
       round: 1,
       platform: 'Facebook Group',
       groupName: 'Manchester Airport Travel & Transfer Community',
@@ -787,12 +921,12 @@ export function createInitialPosts(): SocialPost[] {
       postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
       imageUrl: REAL_TODAY_IMAGE,
       status: 'Posted',
-      createdAt: `${today}T09:30:00.000Z`,
-      updatedAt: `${today}T09:30:00.000Z`,
+      createdAt: `${dec28}T09:30:00.000Z`,
+      updatedAt: `${dec28}T09:30:00.000Z`,
     },
     {
       id: 'real-r1-fbg-2',
-      date: today,
+      date: dec28,
       round: 1,
       platform: 'Facebook Group',
       groupName: 'Greater Manchester Business & Local Services',
@@ -803,12 +937,12 @@ export function createInitialPosts(): SocialPost[] {
       postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
       imageUrl: REAL_TODAY_IMAGE,
       status: 'Posted',
-      createdAt: `${today}T09:32:00.000Z`,
-      updatedAt: `${today}T09:32:00.000Z`,
+      createdAt: `${dec28}T09:32:00.000Z`,
+      updatedAt: `${dec28}T09:32:00.000Z`,
     },
     {
       id: 'real-r1-fbg-3',
-      date: today,
+      date: dec28,
       round: 1,
       platform: 'Facebook Group',
       groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
@@ -819,12 +953,12 @@ export function createInitialPosts(): SocialPost[] {
       postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
       imageUrl: REAL_TODAY_IMAGE,
       status: 'Posted',
-      createdAt: `${today}T09:34:00.000Z`,
-      updatedAt: `${today}T09:34:00.000Z`,
+      createdAt: `${dec28}T09:34:00.000Z`,
+      updatedAt: `${dec28}T09:34:00.000Z`,
     },
     {
       id: 'real-r1-fbg-4',
-      date: today,
+      date: dec28,
       round: 1,
       platform: 'Facebook Group',
       groupName: 'UK Airport Runs & Long Distance Transfers',
@@ -835,12 +969,12 @@ export function createInitialPosts(): SocialPost[] {
       postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
       imageUrl: REAL_TODAY_IMAGE,
       status: 'Posted',
-      createdAt: `${today}T09:36:00.000Z`,
-      updatedAt: `${today}T09:36:00.000Z`,
+      createdAt: `${dec28}T09:36:00.000Z`,
+      updatedAt: `${dec28}T09:36:00.000Z`,
     },
     {
       id: 'real-r1-fbg-5',
-      date: today,
+      date: dec28,
       round: 1,
       platform: 'Facebook Group',
       groupName: 'Manchester International Students & Arrivals Hub',
@@ -851,14 +985,14 @@ export function createInitialPosts(): SocialPost[] {
       postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
       imageUrl: REAL_TODAY_IMAGE,
       status: 'Posted',
-      createdAt: `${today}T09:38:00.000Z`,
-      updatedAt: `${today}T09:38:00.000Z`,
+      createdAt: `${dec28}T09:38:00.000Z`,
+      updatedAt: `${dec28}T09:38:00.000Z`,
     },
 
-    // ===== YESTERDAY'S COMPLETED ROUNDS (FOR CHART CONTEXT) =====
+    // ===== 2026-12-27 HISTORICAL POSTS =====
     {
       id: 'hist-y-r1-x',
-      date: yesterday,
+      date: dec27,
       round: 1,
       platform: 'X',
       vehicle: 'Mercedes Vito',
@@ -867,12 +1001,12 @@ export function createInitialPosts(): SocialPost[] {
       hashtags: '#CitywideTravels #MercedesVito #ManchesterAirport #CWTravels93',
       postUrl: 'https://x.com/CWTravels93',
       status: 'Posted',
-      createdAt: `${yesterday}T09:00:00.000Z`,
-      updatedAt: `${yesterday}T09:00:00.000Z`,
+      createdAt: `${dec27}T09:00:00.000Z`,
+      updatedAt: `${dec27}T09:00:00.000Z`,
     },
     {
       id: 'hist-y-r1-tt',
-      date: yesterday,
+      date: dec27,
       round: 1,
       platform: 'TikTok',
       vehicle: 'Mercedes Vito',
@@ -881,12 +1015,12 @@ export function createInitialPosts(): SocialPost[] {
       hashtags: '#CitywideTravels #MercedesVito #ManchesterAirport',
       postUrl: 'https://www.tiktok.com/@citywidetravels',
       status: 'Posted',
-      createdAt: `${yesterday}T09:10:00.000Z`,
-      updatedAt: `${yesterday}T09:10:00.000Z`,
+      createdAt: `${dec27}T09:10:00.000Z`,
+      updatedAt: `${dec27}T09:10:00.000Z`,
     },
     {
       id: 'hist-y-r1-meta',
-      date: yesterday,
+      date: dec27,
       round: 1,
       platform: 'Meta',
       vehicle: 'Skoda Superb Estate',
@@ -895,12 +1029,12 @@ export function createInitialPosts(): SocialPost[] {
       hashtags: '#CitywideTravels #SkodaSuperbEstate #ManchesterAirport',
       postUrl: 'https://facebook.com/citywidetravels',
       status: 'Posted',
-      createdAt: `${yesterday}T13:15:00.000Z`,
-      updatedAt: `${yesterday}T13:15:00.000Z`,
+      createdAt: `${dec27}T13:15:00.000Z`,
+      updatedAt: `${dec27}T13:15:00.000Z`,
     },
     {
       id: 'hist-y-r1-fbg',
-      date: yesterday,
+      date: dec27,
       round: 1,
       platform: 'Facebook Group',
       groupName: 'Manchester Airport Travel & Transfer Community',
@@ -910,12 +1044,12 @@ export function createInitialPosts(): SocialPost[] {
       hashtags: '#CitywideTravels #FordTourneoCustom #ManchesterAirport',
       postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
       status: 'Posted',
-      createdAt: `${yesterday}T13:30:00.000Z`,
-      updatedAt: `${yesterday}T13:30:00.000Z`,
+      createdAt: `${dec27}T13:30:00.000Z`,
+      updatedAt: `${dec27}T13:30:00.000Z`,
     },
     {
       id: 'hist-y-r2-x',
-      date: yesterday,
+      date: dec27,
       round: 2,
       platform: 'X',
       vehicle: 'VW Passat',
@@ -924,12 +1058,12 @@ export function createInitialPosts(): SocialPost[] {
       hashtags: '#CitywideTravels #VWPassat #CWTravels93',
       postUrl: 'https://x.com/CWTravels93',
       status: 'Posted',
-      createdAt: `${yesterday}T15:00:00.000Z`,
-      updatedAt: `${yesterday}T15:00:00.000Z`,
+      createdAt: `${dec27}T15:00:00.000Z`,
+      updatedAt: `${dec27}T15:00:00.000Z`,
     },
     {
       id: 'hist-y-r2-meta',
-      date: yesterday,
+      date: dec27,
       round: 2,
       platform: 'Meta',
       vehicle: 'Skoda Octavia',
@@ -938,12 +1072,14 @@ export function createInitialPosts(): SocialPost[] {
       hashtags: '#CitywideTravels #SkodaOctavia #ManchesterAirport',
       postUrl: 'https://facebook.com/citywidetravels',
       status: 'Posted',
-      createdAt: `${yesterday}T15:10:00.000Z`,
-      updatedAt: `${yesterday}T15:10:00.000Z`,
+      createdAt: `${dec27}T15:10:00.000Z`,
+      updatedAt: `${dec27}T15:10:00.000Z`,
     },
+
+    // ===== 2026-12-26 HISTORICAL POST =====
     {
       id: 'hist-2d-x',
-      date: twoDaysAgo,
+      date: dec26,
       round: 1,
       platform: 'X',
       vehicle: 'VW Passat Estate',
@@ -952,8 +1088,8 @@ export function createInitialPosts(): SocialPost[] {
       hashtags: '#CitywideTravels #VWPassatEstate #CWTravels93',
       postUrl: 'https://x.com/CWTravels93',
       status: 'Posted',
-      createdAt: `${twoDaysAgo}T10:00:00.000Z`,
-      updatedAt: `${twoDaysAgo}T10:00:00.000Z`,
+      createdAt: `${dec26}T10:00:00.000Z`,
+      updatedAt: `${dec26}T10:00:00.000Z`,
     },
   ];
 }

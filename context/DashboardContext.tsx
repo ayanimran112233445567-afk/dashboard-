@@ -36,10 +36,8 @@ import {
   isFirebaseConfigured,
 } from '@/lib/firebase';
 import {
+  createDec29Round1Posts,
   createInitialPosts,
-  createRound2BradfordPosts,
-  createRound3NightPosts,
-  createRound4LateNightPosts,
   FLEET_VEHICLES,
   formatDateISO,
   INITIAL_FB_GROUPS,
@@ -56,14 +54,12 @@ import {
 } from '@/types/dashboard';
 
 const STORAGE_KEYS = {
-  POSTS: 'citywide_travels_posts_v5',
+  POSTS: 'citywide_travels_posts_v7',
   GROUPS: 'citywide_travels_fb_groups_v2',
   AI_LOGS: 'citywide_travels_ai_logs_v2',
   ROLE: 'citywide_travels_user_role_v1',
-  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v5',
-  R2_SYNCED: 'citywide_travels_r2_bradford_synced_v1',
-  R3_SYNCED: 'citywide_travels_r3_night_synced_v1',
-  R4_SYNCED: 'citywide_travels_r4_latenight_synced_v1',
+  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v7',
+  DEC29_R1_SYNCED: 'citywide_2026_12_29_r1_synced_v1',
   THEME: 'citywide_travels_theme_v1',
 } as const;
 
@@ -107,6 +103,8 @@ interface DashboardContextValue {
   toggleTheme: () => void;
   setTheme: (theme: 'light' | 'dark') => void;
 
+  todayDate: string;
+  timeUntilMidnight: string;
   selectedDate: string;
   setSelectedDate: (date: string) => void;
   globalSearch: string;
@@ -167,7 +165,11 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
 
   const [userRole, setUserRoleState] = useState<UserRole>('Admin');
   const [theme, setThemeState] = useState<'light' | 'dark'>('light');
+  const [todayDate, setTodayDate] = useState<string>(() => formatDateISO(new Date()));
+  const [timeUntilMidnight, setTimeUntilMidnight] = useState<string>('');
   const [selectedDate, setSelectedDate] = useState<string>(() => formatDateISO(new Date()));
+  const todayDateRef = useRef<string>(todayDate);
+  todayDateRef.current = todayDate;
   const [globalSearch, setGlobalSearch] = useState('');
 
   const [drawerState, setDrawerState] = useState<PostDrawerState>({
@@ -300,6 +302,46 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     [addToast]
   );
 
+  // Real-time 12:00 AM Midnight Auto-Reset Watcher
+  // Automatically rolls over to the new calendar date at 00:00 so daily counters reset to 0/16
+  // while keeping all previous days' posts preserved safely in Firebase & History.
+  useEffect(() => {
+    const computeCountdown = () => {
+      const now = new Date();
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0,
+        0,
+        0,
+        0
+      );
+      const diffMs = Math.max(0, nextMidnight.getTime() - now.getTime());
+      const hours = Math.floor(diffMs / 3600000);
+      const mins = Math.floor((diffMs % 3600000) / 60000);
+      setTimeUntilMidnight(`${hours}h ${mins}m`);
+
+      const currentIso = formatDateISO(now);
+      if (currentIso !== todayDateRef.current) {
+        const previousToday = todayDateRef.current;
+        todayDateRef.current = currentIso;
+        setTodayDate(currentIso);
+        setSelectedDate((prev) => (prev === previousToday ? currentIso : prev));
+        addToast({
+          title: `New Day Started (${currentIso})`,
+          description:
+            'Daily posting counters reset to 0 / 16. All previous work is safely saved in History & Overall.',
+          variant: 'info',
+        });
+      }
+    };
+
+    computeCountdown();
+    const interval = setInterval(computeCountdown, 15000);
+    return () => clearInterval(interval);
+  }, [addToast]);
+
   // Firebase Auth Listener
   useEffect(() => {
     if (!isFirebaseConfigured || !auth) return;
@@ -410,101 +452,24 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
           setIsLoading(false);
           setSyncState('saved');
 
-          // Idempotently add Round 2 (Bradford -> Terminal 2) if Firestore already had Round 1 only
-          const todayIso = formatDateISO(new Date());
-          const hasBradfordR2 = items.some(
-            (p) =>
-              p.date === todayIso &&
-              (p.round === 2 || p.routeOrLocation.toLowerCase().includes('bradford'))
+          // Fixed-date one-time sync for 2026-12-29 Morning Round 1 (never shifts to future dates!)
+          const hasDec29R1 = items.some(
+            (p) => p.date === '2026-12-29' && (p.round === 1 || !p.round)
           );
-          const alreadySyncedR2 =
+          const alreadySyncedDec29R1 =
             typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.R2_SYNCED) === 'true';
+            localStorage.getItem(STORAGE_KEYS.DEC29_R1_SYNCED) === 'true';
 
-          if (!hasBradfordR2 && !alreadySyncedR2 && items.length > 0) {
+          if (!hasDec29R1 && !alreadySyncedDec29R1 && items.length > 0) {
             try {
-              localStorage.setItem(STORAGE_KEYS.R2_SYNCED, 'true');
+              localStorage.setItem(STORAGE_KEYS.DEC29_R1_SYNCED, 'true');
               const batch = writeBatch(firestoreDb);
-              const r2Posts = createRound2BradfordPosts(todayIso);
-              for (const p of r2Posts) {
+              const dec29Posts = createDec29Round1Posts();
+              for (const p of dec29Posts) {
                 const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
                 batch.set(ref, {
                   date: p.date,
-                  round: p.round ?? 2,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
-              }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
-            }
-          }
-
-          // Idempotently add Round 3 (Night 20:00–23:00) if Firestore does not have Round 3 yet
-          const hasNightR3 = items.some(
-            (p) => p.date === todayIso && p.round === 3
-          );
-          const alreadySyncedR3 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.R3_SYNCED) === 'true';
-
-          if (!hasNightR3 && !alreadySyncedR3 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.R3_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const r3Posts = createRound3NightPosts(todayIso);
-              for (const p of r3Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 3,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
-              }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
-            }
-          }
-
-          // Idempotently add Round 4 (Late Night) if Firestore does not have Round 4 yet
-          const hasLateNightR4 = items.some(
-            (p) => p.date === todayIso && p.round === 4
-          );
-          const alreadySyncedR4 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.R4_SYNCED) === 'true';
-
-          if (!hasLateNightR4 && !alreadySyncedR4 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.R4_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const r4Posts = createRound4LateNightPosts(todayIso);
-              for (const p of r4Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 4,
+                  round: p.round ?? 1,
                   platform: p.platform,
                   groupName: p.groupName || '',
                   vehicle: p.vehicle,
@@ -1137,6 +1102,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       theme,
       toggleTheme,
       setTheme,
+      todayDate,
+      timeUntilMidnight,
       selectedDate,
       setSelectedDate,
       globalSearch,
@@ -1176,6 +1143,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       theme,
       toggleTheme,
       setTheme,
+      todayDate,
+      timeUntilMidnight,
       selectedDate,
       globalSearch,
       drawerState,

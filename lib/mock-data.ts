@@ -842,6 +842,135 @@ export function createDec29Round1Posts(): SocialPost[] {
   ];
 }
 
+const DEC29_R2_CAPTION =
+  'Midday airport transfers rolling smoothly across Manchester & the UK! Whether you are heading to Manchester Airport Terminal 1, 2 or 3, our executive Mercedes Vito & saloon fleet delivers punctual, fixed-fare comfort 24/7. Book now: CitywideTravels.co.uk 📞 07958 445690 ✈️🚐';
+
+const DEC29_R2_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #MercedesVito #CWTravels93 #MiddayTransfers #AirportTransfersUK #UKTransfers';
+
+export function createDec29Round2Posts(): SocialPost[] {
+  const dec29 = '2026-12-29';
+  return [
+    {
+      id: 'real-2026-12-29-r2-x',
+      date: dec29,
+      round: 2,
+      platform: 'X',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester & Cheshire',
+      caption: DEC29_R2_CAPTION,
+      hashtags: DEC29_R2_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${dec29}T14:50:00.000Z`,
+      updatedAt: `${dec29}T14:50:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r2-tiktok',
+      date: dec29,
+      round: 2,
+      platform: 'TikTok',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester & Cheshire',
+      caption: DEC29_R2_CAPTION,
+      hashtags: DEC29_R2_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec29}T14:51:00.000Z`,
+      updatedAt: `${dec29}T14:51:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r2-meta',
+      date: dec29,
+      round: 2,
+      platform: 'Meta',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester & Cheshire',
+      caption: DEC29_R2_CAPTION,
+      hashtags: DEC29_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec29}T14:52:00.000Z`,
+      updatedAt: `${dec29}T14:52:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r2-fbg-1',
+      date: dec29,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester & Cheshire',
+      caption: DEC29_R2_CAPTION,
+      hashtags: DEC29_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${dec29}T14:53:00.000Z`,
+      updatedAt: `${dec29}T14:53:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r2-fbg-2',
+      date: dec29,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester & Cheshire',
+      caption: DEC29_R2_CAPTION,
+      hashtags: DEC29_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${dec29}T14:54:00.000Z`,
+      updatedAt: `${dec29}T14:54:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r2-fbg-3',
+      date: dec29,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester & Cheshire',
+      caption: DEC29_R2_CAPTION,
+      hashtags: DEC29_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${dec29}T14:55:00.000Z`,
+      updatedAt: `${dec29}T14:55:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r2-fbg-4',
+      date: dec29,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester & Cheshire',
+      caption: DEC29_R2_CAPTION,
+      hashtags: DEC29_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${dec29}T14:56:00.000Z`,
+      updatedAt: `${dec29}T14:56:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-29-r2-fbg-5',
+      date: dec29,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Manchester International Students & Arrivals Hub',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester & Cheshire',
+      caption: DEC29_R2_CAPTION,
+      hashtags: DEC29_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
+      status: 'Posted',
+      createdAt: `${dec29}T14:57:00.000Z`,
+      updatedAt: `${dec29}T14:57:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   // Pin completed past operational days to their real calendar dates so every new day
   // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
@@ -850,6 +979,9 @@ export function createInitialPosts(): SocialPost[] {
   const dec26 = '2026-12-26';
 
   return [
+    // ===== 2026-12-29 ROUND 2 (MIDDAY) — X, TIKTOK, META & 5 FB GROUPS (8/16) =====
+    ...createDec29Round2Posts(),
+
     // ===== 2026-12-29 ROUND 1 (MORNING) — X, META, TIKTOK & 5 FB GROUPS =====
     ...createDec29Round1Posts(),
 

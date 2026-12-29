@@ -37,6 +37,7 @@ import {
 } from '@/lib/firebase';
 import {
   createDec29Round1Posts,
+  createDec29Round2Posts,
   createInitialPosts,
   FLEET_VEHICLES,
   formatDateISO,
@@ -54,12 +55,13 @@ import {
 } from '@/types/dashboard';
 
 const STORAGE_KEYS = {
-  POSTS: 'citywide_travels_posts_v7',
+  POSTS: 'citywide_travels_posts_v8',
   GROUPS: 'citywide_travels_fb_groups_v2',
   AI_LOGS: 'citywide_travels_ai_logs_v2',
   ROLE: 'citywide_travels_user_role_v1',
-  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v7',
+  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v8',
   DEC29_R1_SYNCED: 'citywide_2026_12_29_r1_synced_v1',
+  DEC29_R2_SYNCED: 'citywide_2026_12_29_r2_synced_v1',
   THEME: 'citywide_travels_theme_v1',
 } as const;
 
@@ -470,6 +472,43 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
                 batch.set(ref, {
                   date: p.date,
                   round: p.round ?? 1,
+                  platform: p.platform,
+                  groupName: p.groupName || '',
+                  vehicle: p.vehicle,
+                  routeOrLocation: p.routeOrLocation,
+                  caption: p.caption,
+                  hashtags: p.hashtags,
+                  postUrl: p.postUrl,
+                  imageUrl: p.imageUrl || '',
+                  status: p.status,
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                });
+              }
+              await batch.commit();
+            } catch {
+              // ignore if write rules block
+            }
+          }
+
+          // Fixed-date one-time sync for 2026-12-29 Midday Round 2 (8/16 slots completed)
+          const hasDec29R2 = items.some(
+            (p) => p.date === '2026-12-29' && p.round === 2
+          );
+          const alreadySyncedDec29R2 =
+            typeof window !== 'undefined' &&
+            localStorage.getItem(STORAGE_KEYS.DEC29_R2_SYNCED) === 'true';
+
+          if (!hasDec29R2 && !alreadySyncedDec29R2 && items.length > 0) {
+            try {
+              localStorage.setItem(STORAGE_KEYS.DEC29_R2_SYNCED, 'true');
+              const batch = writeBatch(firestoreDb);
+              const dec29R2Posts = createDec29Round2Posts();
+              for (const p of dec29R2Posts) {
+                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
+                batch.set(ref, {
+                  date: p.date,
+                  round: p.round ?? 2,
                   platform: p.platform,
                   groupName: p.groupName || '',
                   vehicle: p.vehicle,
@@ -967,8 +1006,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     persistLocalGroups(INITIAL_FB_GROUPS);
     persistLocalAiLogs([]);
     addToast({
-      title: 'Today’s Round 1 Data Restored',
-      description: 'Loaded Dakota Hotel → Manchester Airport posts (X, TikTok, Meta & 5 FB Groups).',
+      title: 'Dashboard Data Restored',
+      description: 'Loaded 2026-12-29 Rounds 1 & 2 (8/16 slots) and full preserved history.',
       variant: 'success',
     });
   }, [addToast, persistLocalPosts, persistLocalGroups, persistLocalAiLogs]);

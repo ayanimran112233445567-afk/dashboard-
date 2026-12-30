@@ -1100,6 +1100,135 @@ export function createDec29Round3Posts(): SocialPost[] {
   ];
 }
 
+const DEC30_R1_CAPTION =
+  'Good morning Manchester! Starting the day with punctual, executive airport transfers in our VW Passat saloon. Live flight tracking, fixed UK fares & 24/7 door-to-door reliability to Manchester Airport. Book now: CitywideTravels.co.uk 📞 07958 445690 ✈️🚗';
+
+const DEC30_R1_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #VWPassat #CWTravels93 #MorningTransfers #AirportTransfersUK #ExecutiveTravel';
+
+export function createDec30Round1Posts(): SocialPost[] {
+  const dec30 = '2026-12-30';
+  return [
+    {
+      id: 'real-2026-12-30-r1-x',
+      date: dec30,
+      round: 1,
+      platform: 'X',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC30_R1_CAPTION,
+      hashtags: DEC30_R1_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${dec30}T11:00:00.000Z`,
+      updatedAt: `${dec30}T11:00:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-30-r1-tiktok',
+      date: dec30,
+      round: 1,
+      platform: 'TikTok',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC30_R1_CAPTION,
+      hashtags: DEC30_R1_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec30}T11:01:00.000Z`,
+      updatedAt: `${dec30}T11:01:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-30-r1-meta',
+      date: dec30,
+      round: 1,
+      platform: 'Meta',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC30_R1_CAPTION,
+      hashtags: DEC30_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec30}T11:02:00.000Z`,
+      updatedAt: `${dec30}T11:02:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-30-r1-fbg-1',
+      date: dec30,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC30_R1_CAPTION,
+      hashtags: DEC30_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${dec30}T11:03:00.000Z`,
+      updatedAt: `${dec30}T11:03:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-30-r1-fbg-2',
+      date: dec30,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC30_R1_CAPTION,
+      hashtags: DEC30_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${dec30}T11:04:00.000Z`,
+      updatedAt: `${dec30}T11:04:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-30-r1-fbg-3',
+      date: dec30,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC30_R1_CAPTION,
+      hashtags: DEC30_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${dec30}T11:05:00.000Z`,
+      updatedAt: `${dec30}T11:05:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-30-r1-fbg-4',
+      date: dec30,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC30_R1_CAPTION,
+      hashtags: DEC30_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${dec30}T11:06:00.000Z`,
+      updatedAt: `${dec30}T11:06:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-30-r1-fbg-5',
+      date: dec30,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester International Students & Arrivals Hub',
+      vehicle: 'VW Passat',
+      routeOrLocation: 'Manchester City Centre → Manchester Airport',
+      caption: DEC30_R1_CAPTION,
+      hashtags: DEC30_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
+      status: 'Posted',
+      createdAt: `${dec30}T11:07:00.000Z`,
+      updatedAt: `${dec30}T11:07:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   // Pin completed past operational days to their real calendar dates so every new day
   // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
@@ -1108,6 +1237,9 @@ export function createInitialPosts(): SocialPost[] {
   const dec26 = '2026-12-26';
 
   return [
+    // ===== 2026-12-30 ROUND 1 (MORNING) — X, TIKTOK, META & 5 FB GROUPS (4/16) =====
+    ...createDec30Round1Posts(),
+
     // ===== 2026-12-29 ROUND 3 (NIGHT) — X, TIKTOK, META & 5 FB GROUPS (12/16) =====
     ...createDec29Round3Posts(),
 

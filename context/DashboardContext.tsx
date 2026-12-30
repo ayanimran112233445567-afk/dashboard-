@@ -39,6 +39,7 @@ import {
   createDec29Round1Posts,
   createDec29Round2Posts,
   createDec29Round3Posts,
+  createDec30Round1Posts,
   createInitialPosts,
   FLEET_VEHICLES,
   formatDateISO,
@@ -56,14 +57,15 @@ import {
 } from '@/types/dashboard';
 
 const STORAGE_KEYS = {
-  POSTS: 'citywide_travels_posts_v9',
+  POSTS: 'citywide_travels_posts_v10',
   GROUPS: 'citywide_travels_fb_groups_v2',
   AI_LOGS: 'citywide_travels_ai_logs_v2',
   ROLE: 'citywide_travels_user_role_v1',
-  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v9',
+  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v10',
   DEC29_R1_SYNCED: 'citywide_2026_12_29_r1_synced_v1',
   DEC29_R2_SYNCED: 'citywide_2026_12_29_r2_synced_v1',
   DEC29_R3_SYNCED: 'citywide_2026_12_29_r3_synced_v1',
+  DEC30_R1_SYNCED: 'citywide_2026_12_30_r1_synced_v1',
   THEME: 'citywide_travels_theme_v1',
 } as const;
 
@@ -566,6 +568,43 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
               // ignore if write rules block
             }
           }
+
+          // Fixed-date one-time sync for 2026-12-30 Morning Round 1 (4/16 slots completed)
+          const hasDec30R1 = items.some(
+            (p) => p.date === '2026-12-30' && (p.round === 1 || !p.round)
+          );
+          const alreadySyncedDec30R1 =
+            typeof window !== 'undefined' &&
+            localStorage.getItem(STORAGE_KEYS.DEC30_R1_SYNCED) === 'true';
+
+          if (!hasDec30R1 && !alreadySyncedDec30R1 && items.length > 0) {
+            try {
+              localStorage.setItem(STORAGE_KEYS.DEC30_R1_SYNCED, 'true');
+              const batch = writeBatch(firestoreDb);
+              const dec30R1Posts = createDec30Round1Posts();
+              for (const p of dec30R1Posts) {
+                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
+                batch.set(ref, {
+                  date: p.date,
+                  round: p.round ?? 1,
+                  platform: p.platform,
+                  groupName: p.groupName || '',
+                  vehicle: p.vehicle,
+                  routeOrLocation: p.routeOrLocation,
+                  caption: p.caption,
+                  hashtags: p.hashtags,
+                  postUrl: p.postUrl,
+                  imageUrl: p.imageUrl || '',
+                  status: p.status,
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                });
+              }
+              await batch.commit();
+            } catch {
+              // ignore if write rules block
+            }
+          }
         },
         (error) => {
           console.error('[Firestore posts listener error]', error);
@@ -1046,7 +1085,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     persistLocalAiLogs([]);
     addToast({
       title: 'Dashboard Data Restored',
-      description: 'Loaded 2026-12-29 Rounds 1–3 (12/16 slots) and full preserved history.',
+      description: 'Loaded 2026-12-30 Round 1 (4/16 slots) and full preserved history.',
       variant: 'success',
     });
   }, [addToast, persistLocalPosts, persistLocalGroups, persistLocalAiLogs]);

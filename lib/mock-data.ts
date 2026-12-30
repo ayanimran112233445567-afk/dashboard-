@@ -1358,6 +1358,135 @@ export function createDec30Round2Posts(): SocialPost[] {
   ];
 }
 
+const DEC31_R1_CAPTION =
+  'New Year’s Eve airport transfers underway 24/7 with Citywide Travels! Travel smoothly to and from Manchester Airport in our immaculate Skoda Octavia saloon — live flight tracking, fixed transparent UK fares, and punctual drivers day & night. Book now: CitywideTravels.co.uk 📞 07958 445690 ✈️🚗';
+
+const DEC31_R1_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #SkodaOctavia #CWTravels93 #AirportTransfersUK #UKTransfers #247Transfers';
+
+export function createDec31Round1Posts(): SocialPost[] {
+  const dec31 = '2026-12-31';
+  return [
+    {
+      id: 'real-2026-12-31-r1-x',
+      date: dec31,
+      round: 1,
+      platform: 'X',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Sheffield & UK',
+      caption: DEC31_R1_CAPTION,
+      hashtags: DEC31_R1_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${dec31}T03:30:00.000Z`,
+      updatedAt: `${dec31}T03:30:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-31-r1-tiktok',
+      date: dec31,
+      round: 1,
+      platform: 'TikTok',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Sheffield & UK',
+      caption: DEC31_R1_CAPTION,
+      hashtags: DEC31_R1_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec31}T03:31:00.000Z`,
+      updatedAt: `${dec31}T03:31:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-31-r1-meta',
+      date: dec31,
+      round: 1,
+      platform: 'Meta',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Sheffield & UK',
+      caption: DEC31_R1_CAPTION,
+      hashtags: DEC31_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${dec31}T03:32:00.000Z`,
+      updatedAt: `${dec31}T03:32:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-31-r1-fbg-1',
+      date: dec31,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Sheffield & UK',
+      caption: DEC31_R1_CAPTION,
+      hashtags: DEC31_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${dec31}T03:33:00.000Z`,
+      updatedAt: `${dec31}T03:33:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-31-r1-fbg-2',
+      date: dec31,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Sheffield & UK',
+      caption: DEC31_R1_CAPTION,
+      hashtags: DEC31_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${dec31}T03:34:00.000Z`,
+      updatedAt: `${dec31}T03:34:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-31-r1-fbg-3',
+      date: dec31,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Sheffield & UK',
+      caption: DEC31_R1_CAPTION,
+      hashtags: DEC31_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${dec31}T03:35:00.000Z`,
+      updatedAt: `${dec31}T03:35:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-31-r1-fbg-4',
+      date: dec31,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Sheffield & UK',
+      caption: DEC31_R1_CAPTION,
+      hashtags: DEC31_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${dec31}T03:36:00.000Z`,
+      updatedAt: `${dec31}T03:36:00.000Z`,
+    },
+    {
+      id: 'real-2026-12-31-r1-fbg-5',
+      date: dec31,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester International Students & Arrivals Hub',
+      vehicle: 'Skoda Octavia',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Sheffield & UK',
+      caption: DEC31_R1_CAPTION,
+      hashtags: DEC31_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
+      status: 'Posted',
+      createdAt: `${dec31}T03:37:00.000Z`,
+      updatedAt: `${dec31}T03:37:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   // Pin completed past operational days to their real calendar dates so every new day
   // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
@@ -1366,6 +1495,9 @@ export function createInitialPosts(): SocialPost[] {
   const dec26 = '2026-12-26';
 
   return [
+    // ===== 2026-12-31 ROUND 1 (MORNING) — X, TIKTOK, META & 5 FB GROUPS (4/16) =====
+    ...createDec31Round1Posts(),
+
     // ===== 2026-12-30 ROUND 2 (MIDDAY) — X, TIKTOK, META & 5 FB GROUPS (8/16) =====
     ...createDec30Round2Posts(),
 

@@ -1874,6 +1874,135 @@ export function createJan01Round2Posts(): SocialPost[] {
   ];
 }
 
+const JAN01_R3_CAPTION =
+  'Night-shift airport transfers rolling on New Year’s Day! Enjoy executive legroom and extra suitcase space in our flagship Skoda Superb Estate for smooth Manchester Airport & nationwide UK pickups — fixed fares & 24/7 flight monitoring. Book now: CitywideTravels.co.uk 📞 07958 445690 ✈️🌙';
+
+const JAN01_R3_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #SkodaSuperbEstate #CWTravels93 #NightTransfers #AirportTransfersUK #UKTransfers';
+
+export function createJan01Round3Posts(): SocialPost[] {
+  const jan01 = '2027-01-01';
+  return [
+    {
+      id: 'real-2027-01-01-r3-x',
+      date: jan01,
+      round: 3,
+      platform: 'X',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Cheshire, Sheffield & Nationwide UK',
+      caption: JAN01_R3_CAPTION,
+      hashtags: JAN01_R3_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${jan01}T21:25:00.000Z`,
+      updatedAt: `${jan01}T21:25:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r3-tiktok',
+      date: jan01,
+      round: 3,
+      platform: 'TikTok',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Cheshire, Sheffield & Nationwide UK',
+      caption: JAN01_R3_CAPTION,
+      hashtags: JAN01_R3_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${jan01}T21:26:00.000Z`,
+      updatedAt: `${jan01}T21:26:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r3-meta',
+      date: jan01,
+      round: 3,
+      platform: 'Meta',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Cheshire, Sheffield & Nationwide UK',
+      caption: JAN01_R3_CAPTION,
+      hashtags: JAN01_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${jan01}T21:27:00.000Z`,
+      updatedAt: `${jan01}T21:27:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r3-fbg-1',
+      date: jan01,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Cheshire, Sheffield & Nationwide UK',
+      caption: JAN01_R3_CAPTION,
+      hashtags: JAN01_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${jan01}T21:28:00.000Z`,
+      updatedAt: `${jan01}T21:28:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r3-fbg-2',
+      date: jan01,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Cheshire, Sheffield & Nationwide UK',
+      caption: JAN01_R3_CAPTION,
+      hashtags: JAN01_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${jan01}T21:29:00.000Z`,
+      updatedAt: `${jan01}T21:29:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r3-fbg-3',
+      date: jan01,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Cheshire, Sheffield & Nationwide UK',
+      caption: JAN01_R3_CAPTION,
+      hashtags: JAN01_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${jan01}T21:30:00.000Z`,
+      updatedAt: `${jan01}T21:30:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r3-fbg-4',
+      date: jan01,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Cheshire, Sheffield & Nationwide UK',
+      caption: JAN01_R3_CAPTION,
+      hashtags: JAN01_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${jan01}T21:31:00.000Z`,
+      updatedAt: `${jan01}T21:31:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r3-fbg-5',
+      date: jan01,
+      round: 3,
+      platform: 'Facebook Group',
+      groupName: 'Manchester City Centre Hotels & Airport Rides',
+      vehicle: 'Skoda Superb Estate',
+      routeOrLocation: 'Manchester Airport → Cheshire, Sheffield & Nationwide UK',
+      caption: JAN01_R3_CAPTION,
+      hashtags: JAN01_R3_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-hotels-airport-rides',
+      status: 'Posted',
+      createdAt: `${jan01}T21:32:00.000Z`,
+      updatedAt: `${jan01}T21:32:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   // Pin completed past operational days to their real calendar dates so every new day
   // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
@@ -1882,6 +2011,9 @@ export function createInitialPosts(): SocialPost[] {
   const dec26 = '2026-12-26';
 
   return [
+    // ===== 2027-01-01 ROUND 3 (NIGHT) — X, TIKTOK, META & 5 FB GROUPS (12/16) =====
+    ...createJan01Round3Posts(),
+
     // ===== 2027-01-01 ROUND 2 — X, TIKTOK, META & 5 FB GROUPS (8/16) =====
     ...createJan01Round2Posts(),
 

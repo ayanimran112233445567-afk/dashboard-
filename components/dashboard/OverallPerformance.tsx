@@ -46,7 +46,7 @@ type PeriodRange = '7d' | 'month' | 'all' | 'custom';
 
 export function OverallPerformance() {
   const { posts, fbGroups, selectedDate, openEditDrawer, addToast } = useDashboard();
-  const [period, setPeriod] = useState<PeriodRange>('month');
+  const [period, setPeriod] = useState<PeriodRange>('all');
   const [customFrom, setCustomFrom] = useState<string>(() => {
     const d = new Date();
     d.setDate(d.getDate() - 6);

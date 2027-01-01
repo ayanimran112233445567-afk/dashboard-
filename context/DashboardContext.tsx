@@ -36,13 +36,6 @@ import {
   isFirebaseConfigured,
 } from '@/lib/firebase';
 import {
-  createDec29Round1Posts,
-  createDec29Round2Posts,
-  createDec29Round3Posts,
-  createDec30Round1Posts,
-  createDec30Round2Posts,
-  createDec31Round1Posts,
-  createDec31Round2Posts,
   createInitialPosts,
   FLEET_VEHICLES,
   formatDateISO,
@@ -60,18 +53,11 @@ import {
 } from '@/types/dashboard';
 
 const STORAGE_KEYS = {
-  POSTS: 'citywide_travels_posts_v13',
+  POSTS: 'citywide_travels_posts_v14',
   GROUPS: 'citywide_travels_fb_groups_v2',
   AI_LOGS: 'citywide_travels_ai_logs_v2',
   ROLE: 'citywide_travels_user_role_v1',
-  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v13',
-  DEC29_R1_SYNCED: 'citywide_2026_12_29_r1_synced_v1',
-  DEC29_R2_SYNCED: 'citywide_2026_12_29_r2_synced_v1',
-  DEC29_R3_SYNCED: 'citywide_2026_12_29_r3_synced_v1',
-  DEC30_R1_SYNCED: 'citywide_2026_12_30_r1_synced_v1',
-  DEC30_R2_SYNCED: 'citywide_2026_12_30_r2_synced_v1',
-  DEC31_R1_SYNCED: 'citywide_2026_12_31_r1_synced_v1',
-  DEC31_R2_SYNCED: 'citywide_2026_12_31_r2_synced_v1',
+  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v14',
   THEME: 'citywide_travels_theme_v1',
 } as const;
 
@@ -194,6 +180,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const didAutoSeedRef = useRef(false);
+  const attemptedSyncRoundsRef = useRef<Set<string>>(new Set());
 
   const isReadOnly = userRole === 'Read-Only Viewer';
 
@@ -459,267 +446,62 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
               updatedAt: normalizeTimestamp(data.updatedAt),
             };
           });
-          setPosts(items);
+
+          // Self-healing merge & Firestore sync:
+          // Ensure NO official historical or today round is ever missing even if
+          // Firestore returned empty, partially seeded, or write-blocked earlier.
+          const baselinePosts = createInitialPosts();
+          const existingDateRounds = new Set(
+            items.map((p) => `${p.date}|${p.round ?? 1}`)
+          );
+          const missingBaselinePosts = baselinePosts.filter(
+            (p) => !existingDateRounds.has(`${p.date}|${p.round ?? 1}`)
+          );
+
+          const displayPosts =
+            missingBaselinePosts.length > 0
+              ? [...missingBaselinePosts, ...items]
+              : items;
+          setPosts(displayPosts);
           setFirestoreError(null);
           setIsLoading(false);
           setSyncState('saved');
 
-          // Fixed-date one-time sync for 2026-12-29 Morning Round 1 (never shifts to future dates!)
-          const hasDec29R1 = items.some(
-            (p) => p.date === '2026-12-29' && (p.round === 1 || !p.round)
-          );
-          const alreadySyncedDec29R1 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.DEC29_R1_SYNCED) === 'true';
-
-          if (!hasDec29R1 && !alreadySyncedDec29R1 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.DEC29_R1_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const dec29Posts = createDec29Round1Posts();
-              for (const p of dec29Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 1,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
+          if (missingBaselinePosts.length > 0) {
+            const postsToWrite = missingBaselinePosts.filter(
+              (p) => !attemptedSyncRoundsRef.current.has(`${p.date}|${p.round ?? 1}`)
+            );
+            if (postsToWrite.length > 0) {
+              for (const p of postsToWrite) {
+                attemptedSyncRoundsRef.current.add(`${p.date}|${p.round ?? 1}`);
               }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
-            }
-          }
-
-          // Fixed-date one-time sync for 2026-12-29 Midday Round 2 (8/16 slots completed)
-          const hasDec29R2 = items.some(
-            (p) => p.date === '2026-12-29' && p.round === 2
-          );
-          const alreadySyncedDec29R2 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.DEC29_R2_SYNCED) === 'true';
-
-          if (!hasDec29R2 && !alreadySyncedDec29R2 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.DEC29_R2_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const dec29R2Posts = createDec29Round2Posts();
-              for (const p of dec29R2Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 2,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
+              try {
+                for (let i = 0; i < postsToWrite.length; i += 400) {
+                  const batch = writeBatch(firestoreDb);
+                  const chunk = postsToWrite.slice(i, i + 400);
+                  for (const p of chunk) {
+                    const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
+                    batch.set(ref, {
+                      date: p.date,
+                      round: p.round ?? 1,
+                      platform: p.platform,
+                      groupName: p.groupName || '',
+                      vehicle: p.vehicle,
+                      routeOrLocation: p.routeOrLocation,
+                      caption: p.caption,
+                      hashtags: p.hashtags,
+                      postUrl: p.postUrl,
+                      imageUrl: p.imageUrl || '',
+                      status: p.status,
+                      createdAt: serverTimestamp(),
+                      updatedAt: serverTimestamp(),
+                    });
+                  }
+                  await batch.commit();
+                }
+              } catch (syncErr) {
+                console.warn('[Firestore missing-rounds sync skipped]', syncErr);
               }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
-            }
-          }
-
-          // Fixed-date one-time sync for 2026-12-29 Night Round 3 (12/16 slots completed)
-          const hasDec29R3 = items.some(
-            (p) => p.date === '2026-12-29' && p.round === 3
-          );
-          const alreadySyncedDec29R3 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.DEC29_R3_SYNCED) === 'true';
-
-          if (!hasDec29R3 && !alreadySyncedDec29R3 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.DEC29_R3_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const dec29R3Posts = createDec29Round3Posts();
-              for (const p of dec29R3Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 3,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
-              }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
-            }
-          }
-
-          // Fixed-date one-time sync for 2026-12-30 Morning Round 1 (4/16 slots completed)
-          const hasDec30R1 = items.some(
-            (p) => p.date === '2026-12-30' && (p.round === 1 || !p.round)
-          );
-          const alreadySyncedDec30R1 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.DEC30_R1_SYNCED) === 'true';
-
-          if (!hasDec30R1 && !alreadySyncedDec30R1 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.DEC30_R1_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const dec30R1Posts = createDec30Round1Posts();
-              for (const p of dec30R1Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 1,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
-              }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
-            }
-          }
-
-          // Fixed-date one-time sync for 2026-12-30 Midday Round 2 (8/16 slots completed)
-          const hasDec30R2 = items.some(
-            (p) => p.date === '2026-12-30' && p.round === 2
-          );
-          const alreadySyncedDec30R2 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.DEC30_R2_SYNCED) === 'true';
-
-          if (!hasDec30R2 && !alreadySyncedDec30R2 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.DEC30_R2_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const dec30R2Posts = createDec30Round2Posts();
-              for (const p of dec30R2Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 2,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
-              }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
-            }
-          }
-
-          // Fixed-date one-time sync for 2026-12-31 Round 1 (4/16 slots completed)
-          const hasDec31R1 = items.some(
-            (p) => p.date === '2026-12-31' && (p.round === 1 || !p.round)
-          );
-          const alreadySyncedDec31R1 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.DEC31_R1_SYNCED) === 'true';
-
-          if (!hasDec31R1 && !alreadySyncedDec31R1 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.DEC31_R1_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const dec31R1Posts = createDec31Round1Posts();
-              for (const p of dec31R1Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 1,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
-              }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
-            }
-          }
-
-          // Fixed-date one-time sync for 2026-12-31 Round 2 (8/16 slots completed)
-          const hasDec31R2 = items.some(
-            (p) => p.date === '2026-12-31' && p.round === 2
-          );
-          const alreadySyncedDec31R2 =
-            typeof window !== 'undefined' &&
-            localStorage.getItem(STORAGE_KEYS.DEC31_R2_SYNCED) === 'true';
-
-          if (!hasDec31R2 && !alreadySyncedDec31R2 && items.length > 0) {
-            try {
-              localStorage.setItem(STORAGE_KEYS.DEC31_R2_SYNCED, 'true');
-              const batch = writeBatch(firestoreDb);
-              const dec31R2Posts = createDec31Round2Posts();
-              for (const p of dec31R2Posts) {
-                const ref = doc(collection(firestoreDb, FIREBASE_COLLECTIONS.POSTS));
-                batch.set(ref, {
-                  date: p.date,
-                  round: p.round ?? 2,
-                  platform: p.platform,
-                  groupName: p.groupName || '',
-                  vehicle: p.vehicle,
-                  routeOrLocation: p.routeOrLocation,
-                  caption: p.caption,
-                  hashtags: p.hashtags,
-                  postUrl: p.postUrl,
-                  imageUrl: p.imageUrl || '',
-                  status: p.status,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp(),
-                });
-              }
-              await batch.commit();
-            } catch {
-              // ignore if write rules block
             }
           }
         },
@@ -1202,7 +984,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     persistLocalAiLogs([]);
     addToast({
       title: 'Dashboard Data Restored',
-      description: 'Loaded 2026-12-31 Rounds 1 & 2 (8/16 slots) and full preserved history.',
+      description: 'Loaded 2027-01-01 Round 1 (4/16 slots) and full preserved history.',
       variant: 'success',
     });
   }, [addToast, persistLocalPosts, persistLocalGroups, persistLocalAiLogs]);

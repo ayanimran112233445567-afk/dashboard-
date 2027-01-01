@@ -135,6 +135,8 @@ export function ExecutiveOverview() {
     const monthPosted = allPosted.filter((p) => p.date.startsWith(monthPrefix));
     const monthFbGroups = monthPosted.filter((p) => p.platform === 'Facebook Group').length;
     const activeDaysCount = new Set(monthPosted.map((p) => p.date)).size;
+    const totalAllFbGroups = allPosted.filter((p) => p.platform === 'Facebook Group').length;
+    const totalActiveDays = new Set(allPosted.map((p) => p.date)).size;
 
     // Yesterday's preserved work summary
     const yesterdayPosts = allPosted.filter((p) => p.date === yesterdayDate);
@@ -145,6 +147,8 @@ export function ExecutiveOverview() {
       totalFleetCount: FLEET_VEHICLES.length,
       platformBreakdown,
       totalAllPosted: allPosted.length,
+      totalAllFbGroups,
+      totalActiveDays,
       monthTotalPosts: monthPosted.length,
       monthFbGroups,
       activeDaysCount,
@@ -415,10 +419,10 @@ export function ExecutiveOverview() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-bold text-[#0F172A]">
-                All Previous Work &amp; Monthly Total (Saved Permanently)
+                All Previous Work &amp; Overall Total (Saved Permanently)
               </h2>
               <span className="rounded-full bg-[#10B981]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#047857]">
-                {stats.activeDaysCount} Active Days This Month
+                {stats.totalActiveDays} Active Days Total
               </span>
             </div>
             <p className="mt-1 text-xs text-slate-600">
@@ -427,9 +431,9 @@ export function ExecutiveOverview() {
                 {stats.yesterdaySlots}/16 Slots ({stats.yesterdayTotalPosts} Posts,{' '}
                 {stats.yesterdayFbGroups} FB Groups)
               </strong>{' '}
-              • This Month Total:{' '}
-              <strong className="text-[#0F172A]">{stats.monthTotalPosts} Posts Live</strong> •{' '}
-              <strong className="text-[#0F172A]">{stats.monthFbGroups} FB Groups Shared</strong>
+              • All-Time Total:{' '}
+              <strong className="text-[#0F172A]">{stats.totalAllPosted} Posts Live</strong> •{' '}
+              <strong className="text-[#0F172A]">{stats.totalAllFbGroups} FB Groups Shared</strong>
             </p>
           </div>
         </div>

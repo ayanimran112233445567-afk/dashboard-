@@ -1616,6 +1616,135 @@ export function createDec31Round2Posts(): SocialPost[] {
   ];
 }
 
+const JAN01_R1_CAPTION =
+  'Happy New Year 2027 from Citywide Travels! Starting the year strong with 24/7 VIP & family airport transfers to Manchester Airport in our executive Mercedes Vito 8-seater fleet. Fixed transparent UK fares & live flight monitoring. Book now: CitywideTravels.co.uk 📞 07958 445690 ✈️🎉';
+
+const JAN01_R1_HASHTAGS =
+  '#CitywideTravels #HappyNewYear2027 #ManchesterAirport #MercedesVito #CWTravels93 #AirportTransfersUK #VIPTransfer';
+
+export function createJan01Round1Posts(): SocialPost[] {
+  const jan01 = '2027-01-01';
+  return [
+    {
+      id: 'real-2027-01-01-r1-x',
+      date: jan01,
+      round: 1,
+      platform: 'X',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Cheshire & UK',
+      caption: JAN01_R1_CAPTION,
+      hashtags: JAN01_R1_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${jan01}T14:25:00.000Z`,
+      updatedAt: `${jan01}T14:25:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r1-tiktok',
+      date: jan01,
+      round: 1,
+      platform: 'TikTok',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Cheshire & UK',
+      caption: JAN01_R1_CAPTION,
+      hashtags: JAN01_R1_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${jan01}T14:26:00.000Z`,
+      updatedAt: `${jan01}T14:26:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r1-meta',
+      date: jan01,
+      round: 1,
+      platform: 'Meta',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Cheshire & UK',
+      caption: JAN01_R1_CAPTION,
+      hashtags: JAN01_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${jan01}T14:27:00.000Z`,
+      updatedAt: `${jan01}T14:27:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r1-fbg-1',
+      date: jan01,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Cheshire & UK',
+      caption: JAN01_R1_CAPTION,
+      hashtags: JAN01_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${jan01}T14:28:00.000Z`,
+      updatedAt: `${jan01}T14:28:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r1-fbg-2',
+      date: jan01,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Cheshire & UK',
+      caption: JAN01_R1_CAPTION,
+      hashtags: JAN01_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${jan01}T14:29:00.000Z`,
+      updatedAt: `${jan01}T14:29:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r1-fbg-3',
+      date: jan01,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Cheshire & UK',
+      caption: JAN01_R1_CAPTION,
+      hashtags: JAN01_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${jan01}T14:30:00.000Z`,
+      updatedAt: `${jan01}T14:30:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r1-fbg-4',
+      date: jan01,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Cheshire & UK',
+      caption: JAN01_R1_CAPTION,
+      hashtags: JAN01_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${jan01}T14:31:00.000Z`,
+      updatedAt: `${jan01}T14:31:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r1-fbg-5',
+      date: jan01,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester International Students & Arrivals Hub',
+      vehicle: 'Mercedes Vito',
+      routeOrLocation: 'Manchester Airport → Manchester City Centre, Cheshire & UK',
+      caption: JAN01_R1_CAPTION,
+      hashtags: JAN01_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
+      status: 'Posted',
+      createdAt: `${jan01}T14:32:00.000Z`,
+      updatedAt: `${jan01}T14:32:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   // Pin completed past operational days to their real calendar dates so every new day
   // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
@@ -1624,6 +1753,9 @@ export function createInitialPosts(): SocialPost[] {
   const dec26 = '2026-12-26';
 
   return [
+    // ===== 2027-01-01 ROUND 1 — X, TIKTOK, META & 5 FB GROUPS (4/16) =====
+    ...createJan01Round1Posts(),
+
     // ===== 2026-12-31 ROUND 2 (MIDDAY) — X, TIKTOK, META & 5 FB GROUPS (8/16) =====
     ...createDec31Round2Posts(),
 

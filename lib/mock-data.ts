@@ -1745,6 +1745,135 @@ export function createJan01Round1Posts(): SocialPost[] {
   ];
 }
 
+const JAN01_R2_CAPTION =
+  'New Year’s Day airport pickups & drop-offs running smoothly across Manchester & the UK! Travel comfortably in our hybrid Toyota Corolla saloon with live flight tracking, fixed transparent fares, and 24/7 punctual service. Book now: CitywideTravels.co.uk 📞 07958 445690 ✈️🚗';
+
+const JAN01_R2_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #ToyotaCorolla #CWTravels93 #AirportTransfersUK #NewYearsDay2027 #UKTransfers';
+
+export function createJan01Round2Posts(): SocialPost[] {
+  const jan01 = '2027-01-01';
+  return [
+    {
+      id: 'real-2027-01-01-r2-x',
+      date: jan01,
+      round: 2,
+      platform: 'X',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester, Leeds & UK',
+      caption: JAN01_R2_CAPTION,
+      hashtags: JAN01_R2_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${jan01}T20:00:00.000Z`,
+      updatedAt: `${jan01}T20:00:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r2-tiktok',
+      date: jan01,
+      round: 2,
+      platform: 'TikTok',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester, Leeds & UK',
+      caption: JAN01_R2_CAPTION,
+      hashtags: JAN01_R2_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${jan01}T20:01:00.000Z`,
+      updatedAt: `${jan01}T20:01:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r2-meta',
+      date: jan01,
+      round: 2,
+      platform: 'Meta',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester, Leeds & UK',
+      caption: JAN01_R2_CAPTION,
+      hashtags: JAN01_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${jan01}T20:02:00.000Z`,
+      updatedAt: `${jan01}T20:02:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r2-fbg-1',
+      date: jan01,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester, Leeds & UK',
+      caption: JAN01_R2_CAPTION,
+      hashtags: JAN01_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${jan01}T20:03:00.000Z`,
+      updatedAt: `${jan01}T20:03:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r2-fbg-2',
+      date: jan01,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester, Leeds & UK',
+      caption: JAN01_R2_CAPTION,
+      hashtags: JAN01_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${jan01}T20:04:00.000Z`,
+      updatedAt: `${jan01}T20:04:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r2-fbg-3',
+      date: jan01,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester, Leeds & UK',
+      caption: JAN01_R2_CAPTION,
+      hashtags: JAN01_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${jan01}T20:05:00.000Z`,
+      updatedAt: `${jan01}T20:05:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r2-fbg-4',
+      date: jan01,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester, Leeds & UK',
+      caption: JAN01_R2_CAPTION,
+      hashtags: JAN01_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${jan01}T20:06:00.000Z`,
+      updatedAt: `${jan01}T20:06:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-01-r2-fbg-5',
+      date: jan01,
+      round: 2,
+      platform: 'Facebook Group',
+      groupName: 'Manchester City Centre Hotels & Airport Rides',
+      vehicle: 'Toyota Corolla',
+      routeOrLocation: 'Manchester Airport – Terminal 2 → Greater Manchester, Leeds & UK',
+      caption: JAN01_R2_CAPTION,
+      hashtags: JAN01_R2_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-hotels-airport-rides',
+      status: 'Posted',
+      createdAt: `${jan01}T20:07:00.000Z`,
+      updatedAt: `${jan01}T20:07:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   // Pin completed past operational days to their real calendar dates so every new day
   // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
@@ -1753,6 +1882,9 @@ export function createInitialPosts(): SocialPost[] {
   const dec26 = '2026-12-26';
 
   return [
+    // ===== 2027-01-01 ROUND 2 — X, TIKTOK, META & 5 FB GROUPS (8/16) =====
+    ...createJan01Round2Posts(),
+
     // ===== 2027-01-01 ROUND 1 — X, TIKTOK, META & 5 FB GROUPS (4/16) =====
     ...createJan01Round1Posts(),
 

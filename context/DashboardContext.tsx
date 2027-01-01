@@ -53,11 +53,11 @@ import {
 } from '@/types/dashboard';
 
 const STORAGE_KEYS = {
-  POSTS: 'citywide_travels_posts_v14',
+  POSTS: 'citywide_travels_posts_v15',
   GROUPS: 'citywide_travels_fb_groups_v2',
   AI_LOGS: 'citywide_travels_ai_logs_v2',
   ROLE: 'citywide_travels_user_role_v1',
-  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v14',
+  AUTO_SEEDED: 'citywide_travels_firestore_seeded_v15',
   THEME: 'citywide_travels_theme_v1',
 } as const;
 
@@ -984,7 +984,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     persistLocalAiLogs([]);
     addToast({
       title: 'Dashboard Data Restored',
-      description: 'Loaded 2027-01-01 Round 1 (4/16 slots) and full preserved history.',
+      description: 'Loaded 2027-01-01 Rounds 1 & 2 (8/16 slots) and full preserved history.',
       variant: 'success',
     });
   }, [addToast, persistLocalPosts, persistLocalGroups, persistLocalAiLogs]);

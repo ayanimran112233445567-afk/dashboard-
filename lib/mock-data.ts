@@ -2003,6 +2003,135 @@ export function createJan01Round3Posts(): SocialPost[] {
   ];
 }
 
+const JAN02_R1_CAPTION =
+  '24/7 Manchester Airport transfers rolling non-stop into the new day! Travelling with family or a group of up to 8 with full holiday luggage? Our spacious Ford Tourneo Custom offers fixed UK fares & live flight tracking day and night. Book now: CitywideTravels.co.uk 📞 07958 445690 ✈️🚐';
+
+const JAN02_R1_HASHTAGS =
+  '#CitywideTravels #ManchesterAirport #FordTourneoCustom #8SeaterTransfer #CWTravels93 #AirportTransfersUK #247Transfers';
+
+export function createJan02Round1Posts(): SocialPost[] {
+  const jan02 = '2027-01-02';
+  return [
+    {
+      id: 'real-2027-01-02-r1-x',
+      date: jan02,
+      round: 1,
+      platform: 'X',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport – Terminal 1 & 2 → Greater Manchester, Liverpool & UK',
+      caption: JAN02_R1_CAPTION,
+      hashtags: JAN02_R1_HASHTAGS,
+      postUrl: 'https://x.com/CWTravels93',
+      status: 'Posted',
+      createdAt: `${jan02}T01:10:00.000Z`,
+      updatedAt: `${jan02}T01:10:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-02-r1-tiktok',
+      date: jan02,
+      round: 1,
+      platform: 'TikTok',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport – Terminal 1 & 2 → Greater Manchester, Liverpool & UK',
+      caption: JAN02_R1_CAPTION,
+      hashtags: JAN02_R1_HASHTAGS,
+      postUrl: 'https://www.tiktok.com/@citywidetravels',
+      status: 'Posted',
+      createdAt: `${jan02}T01:11:00.000Z`,
+      updatedAt: `${jan02}T01:11:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-02-r1-meta',
+      date: jan02,
+      round: 1,
+      platform: 'Meta',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport – Terminal 1 & 2 → Greater Manchester, Liverpool & UK',
+      caption: JAN02_R1_CAPTION,
+      hashtags: JAN02_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/citywidetravels',
+      status: 'Posted',
+      createdAt: `${jan02}T01:12:00.000Z`,
+      updatedAt: `${jan02}T01:12:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-02-r1-fbg-1',
+      date: jan02,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester Airport Travel & Transfer Community',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport – Terminal 1 & 2 → Greater Manchester, Liverpool & UK',
+      caption: JAN02_R1_CAPTION,
+      hashtags: JAN02_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-airport-travel-community',
+      status: 'Posted',
+      createdAt: `${jan02}T01:13:00.000Z`,
+      updatedAt: `${jan02}T01:13:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-02-r1-fbg-2',
+      date: jan02,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Greater Manchester Business & Local Services',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport – Terminal 1 & 2 → Greater Manchester, Liverpool & UK',
+      caption: JAN02_R1_CAPTION,
+      hashtags: JAN02_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/greater-manchester-business-services',
+      status: 'Posted',
+      createdAt: `${jan02}T01:14:00.000Z`,
+      updatedAt: `${jan02}T01:14:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-02-r1-fbg-3',
+      date: jan02,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Cheshire, Altrincham & Wilmslow Recommendations',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport – Terminal 1 & 2 → Greater Manchester, Liverpool & UK',
+      caption: JAN02_R1_CAPTION,
+      hashtags: JAN02_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/cheshire-local-recommendations',
+      status: 'Posted',
+      createdAt: `${jan02}T01:15:00.000Z`,
+      updatedAt: `${jan02}T01:15:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-02-r1-fbg-4',
+      date: jan02,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'UK Airport Runs & Long Distance Transfers',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport – Terminal 1 & 2 → Greater Manchester, Liverpool & UK',
+      caption: JAN02_R1_CAPTION,
+      hashtags: JAN02_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/uk-airport-runs-transfers',
+      status: 'Posted',
+      createdAt: `${jan02}T01:16:00.000Z`,
+      updatedAt: `${jan02}T01:16:00.000Z`,
+    },
+    {
+      id: 'real-2027-01-02-r1-fbg-5',
+      date: jan02,
+      round: 1,
+      platform: 'Facebook Group',
+      groupName: 'Manchester International Students & Arrivals Hub',
+      vehicle: 'Ford Tourneo Custom',
+      routeOrLocation: 'Manchester Airport – Terminal 1 & 2 → Greater Manchester, Liverpool & UK',
+      caption: JAN02_R1_CAPTION,
+      hashtags: JAN02_R1_HASHTAGS,
+      postUrl: 'https://facebook.com/groups/manchester-international-arrivals',
+      status: 'Posted',
+      createdAt: `${jan02}T01:17:00.000Z`,
+      updatedAt: `${jan02}T01:17:00.000Z`,
+    },
+  ];
+}
+
 export function createInitialPosts(): SocialPost[] {
   // Pin completed past operational days to their real calendar dates so every new day
   // after midnight (12:00 AM) starts cleanly at 0 / 16 while preserving all prior history.
@@ -2011,6 +2140,9 @@ export function createInitialPosts(): SocialPost[] {
   const dec26 = '2026-12-26';
 
   return [
+    // ===== 2027-01-02 ROUND 1 — X, TIKTOK, META & 5 FB GROUPS (4/16) =====
+    ...createJan02Round1Posts(),
+
     // ===== 2027-01-01 ROUND 3 (NIGHT) — X, TIKTOK, META & 5 FB GROUPS (12/16) =====
     ...createJan01Round3Posts(),
 
